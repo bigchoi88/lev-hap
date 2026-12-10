@@ -1,0 +1,63 @@
+name: 괴리율 데이터 갱신
+
+on:
+  schedule:
+    # 미국장 마감 후: 매주 화~토 07:20 KST (= 월~금 22:20 UTC)
+    - cron: "20 22 * * 1-5"
+  push:
+    paths:
+      - "config.json"
+      - "scripts/**"
+  workflow_dispatch:
+    inputs:
+      underlying:
+        description: "기초자산 티커 (예: NVDA). 비우면 config.json 사용"
+        required: false
+      leveraged:
+        description: "레버리지 티커, 쉼표 구분 (예: NVDL,NVDU:2,NVDX)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 입력값을 config.json에 반영
+        if: github.event_name == 'workflow_dispatch' && inputs.underlying != '' && inputs.leveraged != ''
+        env:
+          U: ${{ inputs.underlying }}
+          L: ${{ inputs.leveraged }}
+        run: |
+          python - <<'PY'
+          import json, os
+          cfg = json.load(open("config.json", encoding="utf-8"))
+          cfg["underlying"] = os.environ["U"].strip().upper()
+          cfg["leveraged"] = [x.strip().upper() for x in os.environ["L"].split(",") if x.strip()]
+          json.dump(cfg, open("config.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+
+      - name: 데이터 수집·계산
+        run: python scripts/fetch_data.py
+
+      - name: 결과 커밋 (Vercel이 자동 재배포)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data.json config.json
+          git diff --cached --quiet || git commit -m "data: $(date -u +'%Y-%m-%d') 갱신"
+          git push
