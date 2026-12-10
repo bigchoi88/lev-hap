@@ -26,21 +26,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from news import collect_news
+from options_data import build as build_options, demo_chains, fetch_options
+from sources import collect_macro
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config.json"
 OUT = ROOT / "public" / "data.json"
 KST = timezone(timedelta(hours=9))
 
-DEFAULT_MACRO = {
-    "^VIX": "VIX 변동성지수",
-    "^TNX": "미국 10년물 금리(%)",
-    "DX-Y.NYB": "달러인덱스",
-    "KRW=X": "원/달러 환율",
-    "CL=F": "WTI 유가",
-    "^SOX": "필라델피아 반도체",
-    "^GSPC": "S&P 500",
-    "^IXIC": "나스닥 종합",
-}
 
 
 # ---------------------------------------------------------------- 입력
@@ -52,7 +46,9 @@ def load_config(argv_tickers):
     if not cfg.get("underlying") or not cfg.get("leveraged"):
         sys.exit("기초자산 티커와 레버리지 티커를 1개 이상 입력하세요.")
     cfg.setdefault("window", 30)
-    cfg.setdefault("macro", DEFAULT_MACRO)
+    cfg.setdefault("macro", [])
+    cfg.setdefault("news_keywords", [])
+    cfg.setdefault("options", {"enabled": True, "expiries": 6, "strike_band": 0.3})
     lev = []
     for item in cfg["leveraged"]:
         if ":" in str(item):
@@ -98,9 +94,14 @@ def demo_closes(cfg):
         noise = rng.normal(-0.00004 * abs(L), 0.0015 * (i + 1), len(idx))
         r_e = L * r_u + noise
         out[t] = 30 * np.cumprod(1 + r_e)
-    for t in cfg["macro"]:
-        base = {"^VIX": 16, "^TNX": 4.2, "KRW=X": 1400, "CL=F": 70}.get(t, 100)
-        out[t] = base * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx))))
+    for it in cfg["macro"]:
+        if it["source"] != "yahoo":
+            continue
+        t = it["symbol"]
+        base = {"^VIX": 16, "^VIX3M": 19, "^TNX": 4.2, "^TYX": 4.6, "^MOVE": 85, "JPY=X": 152,
+                "CL=F": 70, "GC=F": 2600, "BTC-USD": 95000, "ETH-USD": 3500, "^GSPC": 6000,
+                "^NDX": 21000, "NQ=F": 21050, "^SOX": 5200, "^KS200": 380, "DX-Y.NYB": 104}.get(t, 100)
+        out[t] = base * np.exp(np.cumsum(rng.normal(0, 0.008, len(idx))))
     return pd.DataFrame(out, index=idx)
 
 
@@ -242,27 +243,47 @@ def outlook(u, info, lev_list):
     }
 
 
-def macro_block(closes, u, macro):
+def macro_block(series, u, items):
     out = []
     ur = u.pct_change()
-    for t, name in macro.items():
-        if t not in closes.columns:
+    for it in items:
+        s = series.get(it["key"])
+        if s is None or len(s.dropna()) < 10:
             continue
-        s = closes[t].dropna()
-        if len(s) < 30:
-            continue
+        s = s.dropna()
+        level = it.get("kind") == "level"
+        chg = s.diff() if level else s.pct_change()
         tail = s.tail(90)
-        both = pd.concat([ur, s.pct_change()], axis=1).dropna().tail(60)
+        both = pd.concat([ur, chg], axis=1, join="inner").dropna().tail(60)
         out.append({
-            "ticker": t, "name": name,
+            "key": it["key"], "name": it["name"], "group": it.get("group", "기타"),
+            "source": it["source"], "symbol": it.get("symbol", ""), "kind": it.get("kind", "price"),
             "dates": [d.strftime("%Y-%m-%d") for d in tail.index],
             "values": [r(v, 4) for v in tail],
             "last": r(s.iloc[-1], 4), "last_date": s.index[-1].strftime("%Y-%m-%d"),
-            "chg_1d": r(s.iloc[-1] - s.iloc[-2], 4),
-            "chg_1d_pct": pct(s.iloc[-1] / s.iloc[-2] - 1, 2),
+            "chg_1d": r(s.iloc[-1] - s.iloc[-2], 4) if len(s) > 1 else None,
+            "chg_1d_pct": pct(s.iloc[-1] / s.iloc[-2] - 1, 2) if len(s) > 1 and s.iloc[-2] else None,
             "corr60": r(both.iloc[:, 0].corr(both.iloc[:, 1]), 2) if len(both) > 20 else None,
         })
     return out
+
+
+def options_block(cfg, ticker, spot, demo):
+    oc = cfg["options"]
+    if not oc.get("enabled", True):
+        return None
+    band = float(oc.get("strike_band", 0.3))
+    n = int(oc.get("expiries", 6))
+    try:
+        if demo:
+            return build_options(ticker, spot, demo_chains(spot, n), band)
+        res = fetch_options(ticker, spot, n, band)
+        if res is None:
+            print(f"[안내] {ticker} 옵션 데이터 없음 (미국 상장 종목만 제공)")
+        return res
+    except Exception as e:  # noqa: BLE001
+        print(f"[경고] 옵션 조회 실패: {e}")
+        return None
 
 
 # ---------------------------------------------------------------- 실행
@@ -276,7 +297,7 @@ def main():
     U = cfg["underlying"]
     lev = cfg["leveraged"]
     window = int(cfg["window"])
-    all_t = [U] + [t for t, _ in lev] + list(cfg["macro"])
+    all_t = [U] + [t for t, _ in lev] + [it["symbol"] for it in cfg["macro"] if it["source"] == "yahoo"]
 
     closes = demo_closes(cfg) if args.demo else download_closes(all_t)
     if U not in closes or closes[U].dropna().empty:
@@ -327,7 +348,9 @@ def main():
         "cumulative": {"dates": dates, "underlying": [pct(v, 2) for v in u_cum],
                        "etfs": cum_by},
         "outlook": outlook(u, uinfo, used_lev),
-        "macro": macro_block(closes, u, cfg["macro"]),
+        "macro": macro_block(collect_macro(cfg["macro"], closes, demo=args.demo), u, cfg["macro"]),
+        "options": options_block(cfg, U, float(u.iloc[-1]), args.demo),
+        "news": collect_news(cfg["news_keywords"], demo=args.demo),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

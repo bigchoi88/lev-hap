@@ -5,8 +5,9 @@ GitHub Actions가 매 거래일 데이터를 갱신하고, Vercel이 결과를 �
 
 ```
 GitHub Actions (매일 07:20 KST)
-  └ scripts/fetch_data.py → public/data.json 커밋
+  └ scripts/fetch_data.py → public/data.json (괴리율·전망·옵션·경제지표·뉴스) 커밋
        └ Vercel 자동 재배포 → public/index.html 이 data.json 을 읽어 시각화
+                            api/news.js 가 키워드 뉴스 실시간 검색
 ```
 
 ## 괴리율 정의
@@ -26,7 +27,7 @@ GitHub Actions (매일 07:20 KST)
 
 ## 처음 설정 (한 번만)
 
-1. **GitHub에 올리기**: 새 저장소를 만들고 이 폴더 전체를 업로드합니다. `.github` 폴더도 함께 올려야 합니다.
+1. **GitHub에 올리기**: 새 저장소를 만들고 이 폴더 **안의 내용**을 저장소 최상위에 업로드합니다. `.github`, `api`, `data` 폴더도 함께 올려야 합니다. 웹 업로드에서 `.github`이 빠지면 Add file → Create new file로 `.github/workflows/update.yml`을 직접 만드세요.
 2. **Actions 쓰기 권한**: 저장소 Settings → Actions → General → Workflow permissions에서 **Read and write permissions**를 선택합니다.
 3. **첫 데이터 생성**: Actions 탭 → "괴리율 데이터 갱신" → **Run workflow** 실행. 끝나면 `public/data.json`이 실제 데이터로 바뀝니다. 업로드 직후에는 데모 데이터가 들어 있습니다.
 4. **Vercel 연결**: Vercel → Add New → Project → 이 저장소를 Import하고, 설정은 그대로 둔 채 Deploy합니다. `vercel.json`에 따라 빌드 없이 `public/` 폴더만 배포됩니다.
@@ -41,7 +42,31 @@ GitHub Actions (매일 07:20 KST)
 티커 표기: 미국 종목은 그대로, 코스피는 `.KS`, 코스닥은 `.KQ`를 붙입니다. 예: `069500.KS`(KODEX 200)와 `122630.KS`(KODEX 레버리지).
 기초자산과 ETF가 서로 다른 시장에 상장돼 있으면(예: 미국 주식과 국내 상장 레버리지) 종가 시각이 달라 일간 괴리가 크게 나옵니다. 이런 경우 요약표에 경고가 표시됩니다.
 
-경제지표 목록은 `config.json`의 `macro`에서 Yahoo 티커와 표시명으로 추가·삭제할 수 있습니다.
+## 경제지표 (`config.json` → `macro`)
+
+| source | 설명 | 필수 항목 |
+|---|---|---|
+| `yahoo` | Yahoo Finance 티커 | `symbol` (예: `^VIX`, `GC=F`) |
+| `fred` | FRED 시리즈 (API 키 불필요) | `symbol` (예: `DGS2`, `BAMLH0A0HYM2`) |
+| `cboe_pcr` | CBOE 주식 풋콜비율(PCCE). 날짜별 페이지에서 읽어 `data/pcce.csv`에 누적 | - |
+| `breadth` | S&P500 구성종목 중 이동평균선 위 종목 비율 (S5TH=200, S5FI=50) | `ma` |
+| `derived` | 두 지표의 비율(`ratio`)·차이(`diff`) | `op`, `a`, `b` (다른 지표의 key) |
+
+- `kind`: 금리·스프레드·비율처럼 수준이 의미 있는 지표는 `level`(전일 대비 변화폭), 가격은 `price`(변화율)
+- TradingView 티커 대응: DXY→`DX-Y.NYB`, XAUUSD→`GC=F`(선물), US30Y→`^TYX`, US10Y→`^TNX`, US02Y→FRED `DGS2`, NAS100→`NQ=F`, CL1!→`CL=F`, BTCUSDT→`BTC-USD`, USDJPY→`JPY=X`, KOSPI200→`^KS200`
+- 주의: FRED는 하루 늦게 반영되고, 하이일드 스프레드는 최근 3년치만 제공됩니다. PCCE는 CBOE 웹페이지 구조가 바뀌면 수집이 멈출 수 있습니다(로그에 경고 표시). S5TH/S5FI는 현재 구성종목 기준으로 계산하므로 TradingView 값과 약간 다를 수 있습니다.
+
+## 옵션 (`config.json` → `options`)
+
+기초자산의 근월 만기 N개(`expiries`, 기본 6)에 대해, 현재가 ±`strike_band`(기본 30%) 범위 행사가의 콜·풋 미결제약정, 거래량, IV를 보여줍니다. 만기별 풋콜비율, Max Pain, ATM IV도 함께 표시합니다.
+- Yahoo Finance는 **미국 상장 종목만** 옵션을 제공합니다. 국내 종목이면 이 섹션은 비어 있습니다.
+- 미결제약정은 OCC가 매일 아침 집계하는 전 거래일 기준 값입니다.
+
+## 키워드 뉴스
+
+- 대시보드에서 키워드를 입력하면 `api/news.js`(Vercel 서버리스 함수)가 Google News RSS를 검색합니다. 별도 키나 설정이 필요 없습니다.
+- `config.json`의 `news_keywords`는 버튼으로 표시되고, 매일 미리 수집해 둡니다. 실시간 검색이 실패하면 이 수집본을 보여줍니다.
+- 로컬 `python -m http.server`로 열면 실시간 검색은 동작하지 않습니다. 로컬에서 시험하려면 `npx vercel dev`를 쓰세요.
 
 ## 로컬 실행
 

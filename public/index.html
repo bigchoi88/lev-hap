@@ -60,13 +60,26 @@ td:first-child, th:first-child { text-align: left; }
 .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
 .mcard { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .mcard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.mcard .nm { font-size: 13px; font-weight: 600; }
+.mcard .nm { font-size: 13px; font-weight: 600; min-width: 0; }
 .mcard .v { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
 button:hover { background: var(--mid); }
 .note-box { font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
 .warn { color: var(--warning); font-size: 12px; }
+.grp { font-size: 13px; font-weight: 700; margin: 18px 0 0; color: var(--text-secondary); }
+.src { font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--border); color: var(--text-secondary); margin-left: 4px; font-weight: 400; }
+select, input[type=text] { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+input[type=text] { min-width: 220px; }
+.seg button.on { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chip { font-size: 12px; padding: 3px 10px; border-radius: 14px; }
+.news { list-style: none; padding: 0; margin: 10px 0 0; }
+.news li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+.news a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
+.news a:hover { text-decoration: underline; }
+.news .m { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -113,14 +126,43 @@ button:hover { background: var(--mid); }
     </div>
   </section>
 
+  <section class="card" id="optCard">
+    <h2 id="optTitle">옵션: 행사가별 콜·풋</h2>
+    <div class="sub" id="optSub"></div>
+    <div class="toolbar" style="margin-top:10px">
+      <label class="sub" for="expSel">만기</label><select id="expSel"></select>
+      <span class="seg" id="metricSeg"><button data-m="oi" class="on">미결제약정</button> <button data-m="vol">거래량</button></span>
+    </div>
+    <div class="tiles" id="optTiles"></div>
+    <div class="grid2">
+      <div><div class="sub" style="margin-top:12px" id="oiLabel">행사가별 콜(위)·풋(아래) 미결제약정</div><div class="chart"><canvas id="oiChart"></canvas></div></div>
+      <div><div class="sub" style="margin-top:12px">행사가별 내재변동성 IV (%)</div><div class="chart"><canvas id="ivChart"></canvas></div></div>
+    </div>
+    <details><summary>행사가별 표 보기</summary><div class="scroll"><table id="optTable"></table></div></details>
+  </section>
+
+  <section class="card">
+    <h2>키워드 뉴스</h2>
+    <div class="sub">Google News 검색 결과 (최근 기사 순). 키워드를 입력하고 검색하세요.</div>
+    <form class="toolbar" id="newsForm" style="margin-top:10px">
+      <input type="text" id="newsQ" placeholder="예: 엔비디아 실적, CoreWeave, 금리 인하" maxlength="100">
+      <select id="newsLang"><option value="ko">한국어</option><option value="en">영어</option></select>
+      <select id="newsDays"><option value="1">1일</option><option value="3">3일</option><option value="7" selected>7일</option><option value="30">30일</option></select>
+      <button type="submit">검색</button>
+    </form>
+    <div class="chips" id="newsChips"></div>
+    <div class="sub" id="newsStatus" style="margin-top:8px"></div>
+    <ul class="news" id="newsList"></ul>
+  </section>
+
   <section class="card">
     <h2>핵심 경제지표 (최근 90거래일)</h2>
-    <div class="sub">상관계수 = 최근 60거래일 기초자산 일간수익률과 지표 일간 변화율의 상관</div>
+    <div class="sub">상관계수 = 최근 60거래일 기초자산 일간수익률과 지표 일간 변화(금리·스프레드·비율은 변화폭, 가격은 변화율)의 상관. 출처: Yahoo, FRED, CBOE, 자체계산</div>
     <div class="mgrid" id="macro"></div>
   </section>
 
   <div class="note-box">
-    데이터: Yahoo Finance(yfinance), 매 거래일 GitHub Actions로 자동 갱신. 서로 다른 시장에 상장된 상품(예: 해외 상장 ETF)은 종가 시각이 달라 일간 괴리가 크게 나올 수 있습니다.
+    데이터: Yahoo Finance(yfinance), FRED, CBOE, Google News. 매 거래일 GitHub Actions로 자동 갱신. 서로 다른 시장에 상장된 상품(예: 해외 상장 ETF)은 종가 시각이 달라 일간 괴리가 크게 나올 수 있습니다.
   </div>
 </main>
 
@@ -278,27 +320,175 @@ async function main() {
       { label: '50일선', data: H.ma50, borderColor: SER(2), borderWidth: 1.5, pointRadius: 0 }] },
     options: baseOpts('') });
 
-  // ---- 경제지표
+  // ---- 경제지표 (그룹별)
   const mg = document.getElementById('macro');
-  D.macro.forEach(m => {
-    const c = el('div', { class: 'mcard' }); const top = el('div', { class: 'top' });
-    top.appendChild(el('div', { class: 'nm' }, m.name));
-    top.appendChild(el('div', { class: 'v' }, fmt(m.last, m.last >= 1000 ? 1 : 2)));
-    c.appendChild(top);
-    const info = el('div', { class: 'sub' });
-    info.appendChild(el('span', { class: cls(m.chg_1d) }, `전일대비 ${fmt(m.chg_1d, 2, true)} (${fmt(m.chg_1d_pct, 2, true)}%)`));
-    info.appendChild(document.createTextNode(` · 상관 ${fmt(m.corr60, 2, true)} · ${m.last_date}`));
-    c.appendChild(info);
-    const box = el('div', { class: 'chart sm' }); const cv = el('canvas'); box.appendChild(cv); c.appendChild(box);
-    mg.appendChild(c);
-    const o = baseOpts('');
-    o.plugins.legend.display = false;
-    o.plugins.tooltip.callbacks.label = ctx => ` ${fmt(ctx.parsed.y, 2)}`;
-    o.scales.x.ticks.maxTicksLimit = 3;
-    o.scales.y.ticks.maxTicksLimit = 3;
-    new Chart(cv, { type: 'line', data: { labels: m.dates.map(short),
-      datasets: [{ label: m.name, data: m.values, borderColor: SER(0), borderWidth: 1.5, pointRadius: 0 }] }, options: o });
+  mg.className = '';
+  const SRC = { yahoo: 'Yahoo', fred: 'FRED', cboe_pcr: 'CBOE', breadth: '자체계산', derived: '계산' };
+  const groups = [...new Set(D.macro.map(m => m.group))];
+  groups.forEach(g => {
+    mg.appendChild(el('div', { class: 'grp' }, g));
+    const grid = el('div', { class: 'mgrid' }); mg.appendChild(grid);
+    D.macro.filter(m => m.group === g).forEach(m => {
+      const c = el('div', { class: 'mcard' }); const top = el('div', { class: 'top' });
+      const nm = el('div', { class: 'nm' }, m.name); nm.appendChild(el('span', { class: 'src' }, SRC[m.source] || m.source));
+      top.appendChild(nm);
+      top.appendChild(el('div', { class: 'v' }, fmt(m.last, Math.abs(m.last) >= 1000 ? 1 : 2)));
+      c.appendChild(top);
+      const info = el('div', { class: 'sub' });
+      const chgTxt = m.kind === 'level' ? `전일대비 ${fmt(m.chg_1d, 2, true)}`
+        : `전일대비 ${fmt(m.chg_1d_pct, 2, true)}%`;
+      info.appendChild(el('span', { class: cls(m.chg_1d) }, chgTxt));
+      info.appendChild(document.createTextNode(` · 상관 ${fmt(m.corr60, 2, true)} · ${m.last_date.slice(5)}`));
+      c.appendChild(info);
+      const box = el('div', { class: 'chart sm' }); const cv = el('canvas'); box.appendChild(cv); c.appendChild(box);
+      grid.appendChild(c);
+      const o = baseOpts('');
+      o.plugins.legend.display = false;
+      o.plugins.tooltip.callbacks.label = ctx => ` ${fmt(ctx.parsed.y, 2)}`;
+      o.scales.x.ticks.maxTicksLimit = 3;
+      o.scales.y.ticks.maxTicksLimit = 3;
+      new Chart(cv, { type: 'line', data: { labels: m.dates.map(short),
+        datasets: [{ label: m.name, data: m.values, borderColor: SER(0), borderWidth: 1.5, pointRadius: 0 }] }, options: o });
+    });
   });
+
+  renderOptions(D);
+  initNews(D);
+}
+
+// ================= 옵션 =================
+const spotLine = {
+  id: 'spotLine',
+  afterDatasetsDraw(chart, _a, opts) {
+    const { spot, strikes } = opts; if (!spot || !strikes?.length) return;
+    const x = chart.scales.x; let px = null;
+    for (let i = 0; i < strikes.length - 1; i++) {
+      if (spot >= strikes[i] && spot <= strikes[i + 1]) {
+        const f = (spot - strikes[i]) / (strikes[i + 1] - strikes[i]);
+        px = x.getPixelForValue(i) + f * (x.getPixelForValue(i + 1) - x.getPixelForValue(i)); break;
+      }
+    }
+    if (px === null) return;
+    const { top, bottom } = chart.chartArea, ctx = chart.ctx;
+    ctx.save(); ctx.strokeStyle = css('--text-secondary'); ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = css('--text-secondary'); ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`현재가 ${fmt(spot, 2)}`, px, top + 10); ctx.restore();
+  },
+};
+
+function renderOptions(D) {
+  const O = D.options, card = document.getElementById('optCard');
+  if (!O || !O.expiries?.length) {
+    document.getElementById('optSub').textContent = '옵션 데이터가 없습니다. Yahoo Finance는 미국 상장 종목의 옵션만 제공합니다.';
+    card.querySelectorAll('.toolbar,.grid2,details').forEach(x => x.style.display = 'none');
+    return;
+  }
+  document.getElementById('optTitle').textContent = `${O.ticker} 옵션: 행사가별 콜·풋`;
+  document.getElementById('optSub').textContent =
+    `현재가 ${fmt(O.spot, 2)} 기준 ±${O.band_pct}% 행사가. 미결제약정은 전 거래일 기준(OCC 집계), 거래량·IV는 수집 시점 값. 출처: Yahoo Finance`;
+  const sel = document.getElementById('expSel');
+  O.expiries.forEach((e, i) => sel.appendChild(el('option', { value: i }, e.label)));
+  let metric = 'oi', oiChart, ivChart;
+  const callC = SER(0), putC = SER(1);
+
+  function draw() {
+    const E = O.expiries[+sel.value];
+    // 타일
+    const tw = document.getElementById('optTiles'); tw.replaceChildren();
+    [['풋콜비율 (미결제약정)', fmt(E.pcr_oi, 2), `콜 ${fmt(E.total_call_oi, 0)} · 풋 ${fmt(E.total_put_oi, 0)}`],
+     ['풋콜비율 (거래량)', fmt(E.pcr_vol, 2), `콜 ${fmt(E.total_call_vol, 0)} · 풋 ${fmt(E.total_put_vol, 0)}`],
+     ['Max Pain', fmt(E.max_pain, 2), E.max_pain && O.spot ? `현재가 대비 ${fmt((E.max_pain / O.spot - 1) * 100, 1, true)}%` : ''],
+     ['ATM 내재변동성', E.atm_iv ? fmt(E.atm_iv, 1) + '%' : '–', E.atm_strike ? `행사가 ${fmt(E.atm_strike, 2)}` : '합산 시 미표시']]
+      .forEach(([l, v, n]) => { const t = el('div', { class: 'tile' });
+        t.appendChild(el('div', { class: 'lab' }, l)); t.appendChild(el('div', { class: 'val' }, v));
+        t.appendChild(el('div', { class: 'note' }, n)); tw.appendChild(t); });
+
+    const labels = E.strikes.map(k => fmt(k, k % 1 ? 1 : 0));
+    const cv = metric === 'oi' ? E.call_oi : E.call_vol, pv = metric === 'oi' ? E.put_oi : E.put_vol;
+    document.getElementById('oiLabel').textContent = `행사가별 콜(위)·풋(아래) ${metric === 'oi' ? '미결제약정' : '거래량'}`;
+    const o = baseOpts('');
+    o.scales.x.stacked = true; o.scales.y.stacked = true;
+    o.scales.x.ticks.maxTicksLimit = 10;
+    o.scales.y.ticks.callback = v => Math.abs(v).toLocaleString('ko-KR');
+    o.plugins.tooltip.callbacks.title = it => `행사가 ${it[0].label}`;
+    o.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('ko-KR')}`;
+    o.plugins.spotLine = { spot: O.spot, strikes: E.strikes };
+    oiChart?.destroy();
+    oiChart = new Chart(document.getElementById('oiChart'), { type: 'bar', plugins: [spotLine],
+      data: { labels, datasets: [
+        { label: '콜', data: cv, backgroundColor: callC, borderRadius: 2, barPercentage: 0.9, categoryPercentage: 0.9 },
+        { label: '풋', data: pv.map(v => v === null ? null : -v), backgroundColor: putC, borderRadius: 2, barPercentage: 0.9, categoryPercentage: 0.9 }] },
+      options: o });
+
+    const hasIv = E.call_iv.some(v => v !== null) || E.put_iv.some(v => v !== null);
+    const io = baseOpts('%');
+    io.scales.x.ticks.maxTicksLimit = 10;
+    io.plugins.tooltip.callbacks.title = it => `행사가 ${it[0].label}`;
+    io.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)}%`;
+    io.plugins.spotLine = { spot: O.spot, strikes: E.strikes };
+    io.spanGaps = true;
+    ivChart?.destroy();
+    ivChart = new Chart(document.getElementById('ivChart'), { type: 'line', plugins: [spotLine],
+      data: { labels, datasets: hasIv ? [
+        { label: '콜 IV', data: E.call_iv, borderColor: callC, borderWidth: 2, pointRadius: 2 },
+        { label: '풋 IV', data: E.put_iv, borderColor: putC, borderWidth: 2, pointRadius: 2 }] : [] },
+      options: io });
+    if (!hasIv) ivChart.options.plugins.title = { display: true, text: '합산 보기에서는 IV를 표시하지 않습니다. 개별 만기를 선택하세요.', color: css('--text-secondary') }, ivChart.update();
+
+    const tb = document.getElementById('optTable'); tb.replaceChildren();
+    const hr = el('tr'); ['행사가', '콜 미결제', '콜 거래량', '콜 IV', '풋 미결제', '풋 거래량', '풋 IV']
+      .forEach(h => hr.appendChild(el('th', {}, h))); tb.appendChild(hr);
+    E.strikes.forEach((k, i) => { const tr = el('tr');
+      if (k === E.atm_strike) tr.style.fontWeight = '700';
+      [fmt(k, 2), fmt(E.call_oi[i], 0), fmt(E.call_vol[i], 0), E.call_iv[i] === null ? '–' : fmt(E.call_iv[i], 1) + '%',
+       fmt(E.put_oi[i], 0), fmt(E.put_vol[i], 0), E.put_iv[i] === null ? '–' : fmt(E.put_iv[i], 1) + '%']
+        .forEach(v => tr.appendChild(el('td', {}, v))); tb.appendChild(tr); });
+  }
+  sel.onchange = draw;
+  document.querySelectorAll('#metricSeg button').forEach(b => b.onclick = () => {
+    metric = b.dataset.m;
+    document.querySelectorAll('#metricSeg button').forEach(x => x.classList.toggle('on', x === b)); draw();
+  });
+  draw();
+}
+
+// ================= 뉴스 =================
+function initNews(D) {
+  const pre = D.news || [];
+  const list = document.getElementById('newsList'), status = document.getElementById('newsStatus');
+  const qIn = document.getElementById('newsQ'), langIn = document.getElementById('newsLang'), daysIn = document.getElementById('newsDays');
+  const ago = iso => { if (!iso) return ''; const h = (Date.now() - new Date(iso)) / 36e5;
+    return h < 1 ? '방금' : h < 24 ? `${Math.floor(h)}시간 전` : `${Math.floor(h / 24)}일 전`; };
+  function show(items, note) {
+    list.replaceChildren();
+    status.textContent = note || (items.length ? `${items.length}건` : '검색 결과가 없습니다.');
+    items.forEach(n => { const li = el('li');
+      const safe = /^https?:\/\//.test(n.link) ? n.link : '#';
+      li.appendChild(el('a', { href: safe, target: '_blank', rel: 'noopener noreferrer' }, n.title));
+      li.appendChild(el('div', { class: 'm' }, [n.source, ago(n.published)].filter(Boolean).join(' · ')));
+      list.appendChild(li); });
+  }
+  async function search(q, lang, days) {
+    qIn.value = q; langIn.value = lang;
+    status.textContent = '검색 중…';
+    try {
+      const r = await fetch(`/api/news?q=${encodeURIComponent(q)}&lang=${lang}&days=${days}`);
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+      show(j.items);
+    } catch (e) {
+      const p = pre.find(x => x.q === q && x.lang === lang);
+      if (p) show(p.items, `실시간 검색 실패로 ${D.generated_at} 수집본을 표시합니다 (${p.items.length}건)`);
+      else show([], `검색에 실패했습니다: ${e.message}. Vercel 배포 환경에서만 실시간 검색이 동작합니다.`);
+    }
+  }
+  const chips = document.getElementById('newsChips');
+  pre.forEach(p => { const b = el('button', { class: 'chip', type: 'button' }, `${p.q}${p.lang === 'en' ? ' (EN)' : ''}`);
+    b.onclick = () => search(p.q, p.lang, daysIn.value); chips.appendChild(b); });
+  document.getElementById('newsForm').onsubmit = ev => { ev.preventDefault();
+    const q = qIn.value.trim(); if (q) search(q, langIn.value, daysIn.value); };
+  if (pre.length) { qIn.value = pre[0].q; langIn.value = pre[0].lang;
+    show(pre[0].items, `${D.generated_at} 수집본 · '${pre[0].q}' (${pre[0].items.length}건). 검색하면 최신 기사로 바뀝니다.`); }
 }
 main().catch(e => { document.getElementById('meta').textContent = '데이터를 불러오지 못했습니다: ' + e.message; });
 </script>
