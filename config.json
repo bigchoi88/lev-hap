@@ -1,6 +1,10 @@
 {
-  "underlying": "NVDA",
-  "leveraged": ["NVDL", "NVDU", "NVDX"],
+  "underlying": "IREN",
+  "leveraged": [
+    "IREX",
+    "IREG",
+    "IRE"
+  ],
   "window": 30,
   "macro": {
     "^VIX": "VIX 변동성지수",
