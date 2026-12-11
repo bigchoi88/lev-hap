@@ -62,6 +62,20 @@ GitHub Actions (매일 07:20 KST)
 - Yahoo Finance는 **미국 상장 종목만** 옵션을 제공합니다. 국내 종목이면 이 섹션은 비어 있습니다.
 - 미결제약정은 OCC가 매일 아침 집계하는 전 거래일 기준 값입니다.
 
+## 다음 거래일 예측 (`scripts/forecast.py`)
+
+| 구분 | 내용 |
+|---|---|
+| 기술적 신호 (실무) | Supertrend(10,3), MACD(12,26,9), ADX(14), 볼린저밴드(20,2), 일목균형표, RSI(14) |
+| 가격 범위 (80% 구간) | ATR 밴드(±1 ATR), GJR-GARCH(1,1)-t, Chronos-2(VIX·SOX·10년물·달러 공변량), 둘의 평균 앙상블, 피벗 포인트(참고선) |
+| 방향 확률 | LightGBM. 수익률·기술지표·거시지표 28개 특징, 20거래일마다 재학습 |
+| 레버리지 환산 | 앙상블 범위 × 배율, 1일 변동성 손실(bp) |
+| 성적표 | 최근 60거래일 워크포워드(그날까지의 정보만 사용): 구간 적중률, 중앙값 오차 vs 랜덤워크, 방향 적중률, Brier |
+| 예측 로그 | `data/forecast_log.csv`에 매일 저장, 다음 날 실제 종가로 채점 |
+
+- Chronos-2(약 1.2억 파라미터)는 Hugging Face에서 처음 한 번 내려받아 Actions 캐시에 보관하고 CPU로 실행합니다. 끄려면 `config.json`의 `forecast.chronos`를 `false`로 바꾸세요.
+- 데이터 기간: 5년 일봉.
+
 ## 공매도 (FINRA, 무료·비상업적 이용)
 
 - **일별 공매도 거래 비율:** FINRA Daily Short Sale Volume 파일(`cdn.finra.org/equity/regsho/daily/CNMSshvolYYYYMMDD.txt`)에서 대상 종목만 뽑아 `data/short_volume.csv`에 누적합니다. 장외(TRF/ADF) 보고분 기준이라 거래소 체결분이 빠져 있고, 잔고가 아니라 그날 거래 중 공매도 비중입니다.

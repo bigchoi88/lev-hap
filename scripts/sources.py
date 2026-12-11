@@ -163,7 +163,7 @@ def collect_macro(items, yahoo_closes, demo=False):
 
 def demo_series(key, it):
     rng = np.random.default_rng(abs(hash(key)) % 2**32)
-    idx = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=500)
+    idx = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=1300)
     base = {"DGS2": 3.9, "T10Y2Y": 0.4, "BAMLH0A0HYM2": 3.3, "DCOILWTICO": 68}.get(it.get("symbol"), None)
     if it["source"] == "cboe_pcr":
         v = 0.6 + np.cumsum(rng.normal(0, 0.02, len(idx))) * 0.3

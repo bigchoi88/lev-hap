@@ -79,6 +79,14 @@ input[type=text] { min-width: 220px; }
 .news a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
 .news a:hover { text-decoration: underline; }
 .news .m { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.fc-hero { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.fc-hero .tile .val { font-size: 22px; }
+.tech { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+.tech .tile .sig { font-weight: 600; margin-top: 2px; }
+.imp { display: grid; grid-template-columns: 130px 1fr 44px; gap: 4px 8px; align-items: center; font-size: 12px; margin-top: 8px; }
+.imp .bar { height: 8px; border-radius: 4px; background: var(--series-1); }
+.ok { color: var(--good); font-weight: 700; } .ng { color: var(--critical); font-weight: 700; }
+h3 { font-size: 14px; margin: 20px 0 0; }
 .newsday { font-size: 13px; font-weight: 700; margin: 16px 0 0; padding-bottom: 4px; border-bottom: 2px solid var(--border); display: flex; justify-content: space-between; }
 .newsday span { font-weight: 400; color: var(--text-secondary); }
 .linkbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
@@ -130,6 +138,38 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
       <div><div class="chart"><canvas id="priceChart"></canvas></div></div>
       <div><ul class="signals" id="signals"></ul></div>
     </div>
+  </section>
+
+  <section class="card" id="fcCard">
+    <h2 id="fcTitle">다음 거래일 예측</h2>
+    <div class="sub" id="fcSub"></div>
+    <div class="fc-hero" id="fcHero"></div>
+
+    <h3>다음 날 가격 범위 (80% 구간 = 10%~90% 분위)</h3>
+    <div class="scroll" style="max-height:none"><table id="fcRanges"></table></div>
+
+    <h3>레버리지 ETF 환산 (앙상블 범위 × 배율)</h3>
+    <div class="scroll" style="max-height:none"><table id="fcLev"></table></div>
+
+    <h3>기술적 신호</h3>
+    <div class="tech" id="fcTech"></div>
+
+    <h3>성적표: 최근 60거래일 워크포워드 (미래 정보 미사용)</h3>
+    <div class="sub">80% 구간이면 적중률이 80% 근처여야 잘 맞춘 것입니다. 중앙값 오차가 랜덤워크(내일=오늘 종가)보다 작아야 의미가 있습니다.</div>
+    <div class="scroll" style="max-height:none"><table id="fcScore"></table></div>
+    <div class="grid2">
+      <div>
+        <div class="toolbar" style="margin-top:12px"><span class="sub">실제 종가 vs 예측 구간</span><select id="btSel"></select></div>
+        <div class="chart"><canvas id="btChart"></canvas></div>
+      </div>
+      <div>
+        <div class="sub" style="margin-top:12px" id="impTitle">방향 모델 변수 중요도</div>
+        <div class="imp" id="fcImp"></div>
+      </div>
+    </div>
+
+    <details><summary>일별 예측 기록 보기 (매일 저장, 다음 날 실제값으로 채점)</summary><div class="scroll"><table id="fcLog"></table></div></details>
+    <div class="note-box">예측은 통계적 참고치이며 투자 권유가 아닙니다. 하루 수익률은 대부분 잡음이라 방향 적중률이 50% 근처인 것이 정상입니다. 범위(변동성) 예측이 상대적으로 신뢰할 만합니다.</div>
   </section>
 
   <section class="card" id="optCard">
@@ -344,7 +384,11 @@ async function main() {
     data: { labels: H.dates.map(short), datasets: [
       { label: '종가', data: H.close, borderColor: SER(0), borderWidth: 2, pointRadius: 0 },
       { label: '20일선', data: H.ma20, borderColor: SER(1), borderWidth: 1.5, pointRadius: 0 },
-      { label: '50일선', data: H.ma50, borderColor: SER(2), borderWidth: 1.5, pointRadius: 0 }] },
+      { label: '50일선', data: H.ma50, borderColor: SER(2), borderWidth: 1.5, pointRadius: 0 },
+      ...(D.forecast?.supertrend ? (() => { const S = D.forecast.supertrend; const m = Object.fromEntries(S.dates.map((d, k) => [d, k]));
+        const pick = a => H.dates.map(d => m[d] === undefined ? null : a[m[d]]);
+        return [{ label: 'Supertrend 상승', data: pick(S.up), borderColor: css('--pos'), borderWidth: 2, borderDash: [2, 2], pointRadius: 0 },
+                { label: 'Supertrend 하락', data: pick(S.down), borderColor: css('--neg'), borderWidth: 2, borderDash: [2, 2], pointRadius: 0 }]; })() : [])] },
     options: baseOpts('') });
 
   // ---- 경제지표 (그룹별)
@@ -379,10 +423,117 @@ async function main() {
     });
   });
 
+  renderForecast(D);
   renderOptions(D);
   renderOptLinks(D);
   renderShort(D);
   initNews(D);
+}
+
+
+// ================= 예측 =================
+function renderForecast(D) {
+  const F = D.forecast, card = document.getElementById('fcCard');
+  if (!F) { card.style.display = 'none'; return; }
+  const U = D.underlying.ticker;
+  document.getElementById('fcTitle').textContent = `${U} 다음 거래일 예측`;
+  document.getElementById('fcSub').textContent = `기준: ${F.base_date} 종가 ${fmt(F.base_close, 2)}. 매 거래일 장 마감 후 갱신.`;
+  const E = F.ensemble, P = F.pivots, Dir = F.direction;
+  const hero = [
+    ['예상 범위 (80%, 앙상블)', `${fmt(E.q[0], 2)} ~ ${fmt(E.q[2], 2)}`, `${fmt(E.q_ret[0], 2, true)}% ~ ${fmt(E.q_ret[2], 2, true)}% · ${E.from.join(' + ')}`],
+    ['상승 확률 (LightGBM)', Dir ? fmt(Dir.p_up, 1) + '%' : '–', Dir ? `최근 60일 방향 적중 ${fmt(Dir.metrics.hit, 1)}% (항상 다수방향 ${fmt(Dir.metrics.naive_hit, 1)}%)` : ''],
+    ['피벗 포인트', fmt(P.P, 2), `R1 ${fmt(P.R1, 2)} · S1 ${fmt(P.S1, 2)}`],
+    ['ATR (14)', fmt(F.atr, 2), `종가 대비 ${fmt(F.atr / F.base_close * 100, 2)}%`],
+  ];
+  const hw = document.getElementById('fcHero');
+  hero.forEach(([l, v, n]) => { const t = el('div', { class: 'tile' });
+    t.appendChild(el('div', { class: 'lab' }, l)); t.appendChild(el('div', { class: 'val' }, v));
+    t.appendChild(el('div', { class: 'note' }, n)); hw.appendChild(t); });
+
+  // 범위 표
+  const rt = document.getElementById('fcRanges');
+  const hr = el('tr'); ['방법', '구분', '하단 (10%)', '중앙 (50%)', '상단 (90%)', '범위 폭'].forEach(h => hr.appendChild(el('th', {}, h))); rt.appendChild(hr);
+  const addRow = (name, kind, q, qr, bold) => { const tr = el('tr'); if (bold) tr.style.fontWeight = '700';
+    tr.appendChild(el('td', {}, name)); tr.appendChild(el('td', {}, kind));
+    q.forEach((v, i) => tr.appendChild(el('td', {}, `${fmt(v, 2)} (${fmt(qr[i], 2, true)}%)`)));
+    tr.appendChild(el('td', {}, `${fmt(qr[2] - qr[0], 2)}%p`)); rt.appendChild(tr); };
+  F.ranges.forEach(r => addRow(r.name, r.kind, r.q, r.q_ret));
+  addRow('앙상블 (평균)', '종합', E.q, E.q_ret, true);
+  const pv = el('tr'); pv.appendChild(el('td', {}, '피벗 포인트 (참고선)')); pv.appendChild(el('td', {}, '실무'));
+  const pvt = el('td', { colspan: 4 }, `S2 ${fmt(P.S2, 2)} · S1 ${fmt(P.S1, 2)} · P ${fmt(P.P, 2)} · R1 ${fmt(P.R1, 2)} · R2 ${fmt(P.R2, 2)}`);
+  pvt.style.textAlign = 'left'; pv.appendChild(pvt); rt.appendChild(pv);
+
+  // 레버리지 환산
+  const lt = document.getElementById('fcLev');
+  const lh = el('tr'); ['ETF', '배율', '종가', '예상 하단', '예상 중앙', '예상 상단', '1일 변동성 손실'].forEach(h => lh.appendChild(el('th', {}, h))); lt.appendChild(lh);
+  F.leverage.forEach(x => { const tr = el('tr');
+    [x.ticker, `${x.leverage}배`, fmt(x.close, 2), `${fmt(x.lo, 2)} (${fmt(x.lo_pct, 2, true)}%)`, fmt(x.mid, 2),
+     `${fmt(x.hi, 2)} (${fmt(x.hi_pct, 2, true)}%)`, `${fmt(x.drag_bp, 1)}bp`].forEach(v => tr.appendChild(el('td', {}, v)));
+    lt.appendChild(tr); });
+
+  // 기술적 신호
+  const tw = document.getElementById('fcTech');
+  const ICON = { up: ['▲', 'pos'], down: ['▼', 'neg'], flat: ['●', ''] };
+  F.technicals.forEach(t => { const c = el('div', { class: 'tile' });
+    c.appendChild(el('div', { class: 'lab' }, t.name));
+    c.appendChild(el('div', { class: 'val', style: 'font-size:16px' }, t.value));
+    const [ic, cl] = ICON[t.tone]; c.appendChild(el('div', { class: `sig ${cl}` }, `${ic} ${t.signal}`));
+    c.appendChild(el('div', { class: 'note' }, t.desc)); tw.appendChild(c); });
+
+  // 성적표
+  const st = document.getElementById('fcScore');
+  const sh = el('tr'); ['방법', '80% 구간 적중률', '평균 구간 폭', '중앙값 오차(MAE)', '랜덤워크 MAE', '방향 적중', '표본'].forEach(h => sh.appendChild(el('th', {}, h))); st.appendChild(sh);
+  F.scores.forEach(x => { const tr = el('tr');
+    const cv = el('td', {}, fmt(x.coverage, 1) + '%'); if (Math.abs(x.coverage - 80) <= 7) cv.className = 'ok'; else cv.className = 'ng';
+    tr.appendChild(el('td', {}, x.name)); tr.appendChild(cv);
+    tr.appendChild(el('td', {}, fmt(x.width, 2) + '%p'));
+    tr.appendChild(el('td', { class: x.mae < x.mae_rw ? 'ok' : '' }, fmt(x.mae, 3) + '%'));
+    tr.appendChild(el('td', {}, fmt(x.mae_rw, 3) + '%'));
+    tr.appendChild(el('td', {}, x.dir_hit === null ? '–' : fmt(x.dir_hit, 1) + '%'));
+    tr.appendChild(el('td', {}, x.n)); st.appendChild(tr); });
+  if (Dir) { const m = Dir.metrics, tr = el('tr');
+    tr.appendChild(el('td', {}, 'LightGBM 방향'));
+    tr.appendChild(el('td', { colspan: 4, style: 'text-align:left' }, `Brier ${fmt(m.brier, 4)} (기준 ${fmt(m.brier_base, 4)}, 낮을수록 좋음) · 상승일 비율 ${fmt(m.base_up, 1)}%`));
+    tr.appendChild(el('td', { class: m.hit > m.naive_hit ? 'ok' : '' }, `${fmt(m.hit, 1)}% (다수방향 ${fmt(m.naive_hit, 1)}%)`));
+    tr.appendChild(el('td', {}, m.n)); st.appendChild(tr); }
+
+  // 백테스트 차트
+  const B = F.backtest, sel = document.getElementById('btSel');
+  const NM = { atr: 'ATR 밴드', garch: 'GJR-GARCH', chronos: 'Chronos-2' };
+  Object.keys(B.bands).forEach(k => sel.appendChild(el('option', { value: k }, NM[k] || k)));
+  sel.value = B.bands.garch ? 'garch' : Object.keys(B.bands)[0];
+  let bc;
+  const drawBt = () => { const b = B.bands[sel.value], col = SER(0);
+    const o = baseOpts(''); o.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label}: ${fmt(c.parsed.y, 2)}`;
+    o.plugins.legend.labels.filter = it => it.text !== '구간 하단';
+    const inside = B.actual.map((v, i) => b.lo[i] !== null && v >= b.lo[i] && v <= b.hi[i]);
+    bc?.destroy();
+    bc = new Chart(document.getElementById('btChart'), { type: 'line', data: { labels: B.dates.map(short), datasets: [
+      { label: '구간 하단', data: b.lo, borderColor: 'transparent', pointRadius: 0, fill: false },
+      { label: '80% 구간 (상단)', data: b.hi, borderColor: 'transparent', pointRadius: 0, fill: '-1', backgroundColor: `color-mix(in srgb, ${col} 18%, transparent)` },
+      { label: '실제 종가', data: B.actual, borderColor: css('--text-primary'), borderWidth: 1.5,
+        pointRadius: 3, pointBackgroundColor: inside.map(x => x ? css('--text-primary') : css('--neg')), pointBorderColor: 'transparent' }] }, options: o }); };
+  sel.onchange = drawBt; drawBt();
+
+  // 변수 중요도
+  const iw = document.getElementById('fcImp');
+  if (Dir) { const mx = Math.max(...Dir.importance.map(x => x.v));
+    document.getElementById('impTitle').textContent = `방향 모델 변수 중요도 (상위 8, gain 기준) · ${Dir.model}`;
+    Dir.importance.forEach(x => { iw.appendChild(el('div', {}, x.f));
+      const w = el('div'); w.appendChild(el('div', { class: 'bar', style: `width:${x.v / mx * 100}%` })); iw.appendChild(w);
+      iw.appendChild(el('div', { style: 'text-align:right' }, fmt(x.v, 1) + '%')); }); }
+
+  // 예측 로그
+  const lg = document.getElementById('fcLog');
+  const gh = el('tr'); ['기준일', '종가', '다음 거래일', '실제', 'ATR', 'GARCH', 'Chronos', '상승확률', '방향'].forEach(h => gh.appendChild(el('th', {}, h))); lg.appendChild(gh);
+  const mark = v => v === null || v === undefined ? el('span', { class: 'sub' }, '대기') : el('span', { class: v ? 'ok' : 'ng' }, v ? '✓ 적중' : '✗ 이탈');
+  (F.log || []).forEach(r => { const tr = el('tr');
+    [r.base_date, fmt(r.base_close, 2), r.target_date || '–', fmt(r.actual, 2)].forEach(v => tr.appendChild(el('td', {}, v)));
+    [r.atr, r.garch, r.chronos].forEach(x => { const td = el('td');
+      td.appendChild(document.createTextNode(x[0] === null ? '–' : `${fmt(x[0], 2)}~${fmt(x[1], 2)} `)); if (x[0] !== null) td.appendChild(mark(x[2])); tr.appendChild(td); });
+    tr.appendChild(el('td', {}, r.p_up === null ? '–' : fmt(r.p_up, 1) + '%'));
+    const td = el('td'); td.appendChild(r.p_up === null ? document.createTextNode('–') : mark(r.dir_hit)); tr.appendChild(td);
+    lg.appendChild(tr); });
 }
 
 // ================= 옵션 =================

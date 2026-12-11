@@ -3,6 +3,8 @@
   "leveraged": ["NVDL", "NVDU", "NVDX"],
   "window": 30,
 
+  "forecast": { "enabled": true, "chronos": true },
+
   "options": { "enabled": true, "expiries": 6, "strike_band": 0.3 },
 
   "news_keywords": [

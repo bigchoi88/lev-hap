@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from forecast import demo_ohlc, run_forecast
 from news import collect_news
 from options_data import build as build_options, demo_chains, fetch_options
 from short_data import collect_short
@@ -49,6 +50,7 @@ def load_config(argv_tickers):
     cfg.setdefault("window", 30)
     cfg.setdefault("macro", [])
     cfg.setdefault("news_keywords", [])
+    cfg.setdefault("forecast", {"enabled": True, "chronos": True})
     cfg.setdefault("options", {"enabled": True, "expiries": 6, "strike_band": 0.3})
     lev = []
     for item in cfg["leveraged"]:
@@ -65,13 +67,22 @@ def load_config(argv_tickers):
 # ---------------------------------------------------------------- 데이터
 def download_closes(tickers):
     import yfinance as yf
-    data = yf.download(list(tickers), period="2y", auto_adjust=True,
+    data = yf.download(list(tickers), period="5y", auto_adjust=True,
                        progress=False, threads=True)
     close = data["Close"]
     if isinstance(close, pd.Series):
         close = close.to_frame(name=tickers[0])
     close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
     return close
+
+
+def download_ohlc(ticker):
+    import yfinance as yf
+    d = yf.download([ticker], period="5y", auto_adjust=True, progress=False)
+    if isinstance(d.columns, pd.MultiIndex):
+        d = d.xs(ticker, axis=1, level=-1)
+    d.index = pd.to_datetime(d.index).tz_localize(None).normalize()
+    return d[["Open", "High", "Low", "Close"]].dropna()
 
 
 def fetch_info(ticker):
@@ -86,7 +97,7 @@ def fetch_info(ticker):
 def demo_closes(cfg):
     """네트워크 없이 화면을 확인하기 위한 합성 데이터"""
     rng = np.random.default_rng(7)
-    idx = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=500)
+    idx = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=1300)
     r_u = rng.normal(0.0012, 0.03, len(idx))
     out = {cfg["underlying"]: 120 * np.cumprod(1 + r_u)}
     fake_lev = [2, 2, -2, 3, 1.5]
@@ -269,6 +280,21 @@ def macro_block(series, u, items):
     return out
 
 
+def forecast_block(cfg, U, closes, macro_series, etfs, demo):
+    fc = cfg["forecast"]
+    if not fc.get("enabled", True):
+        return None
+    try:
+        o = demo_ohlc(closes[U]) if demo else download_ohlc(U)
+        etf_closes = {e["ticker"]: closes[e["ticker"]] for e in etfs if e["ticker"] in closes}
+        return run_forecast(o, macro_series, etfs, etf_closes, demo=demo, use_chronos=fc.get("chronos", True))
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"[경고] 예측 실패: {e}")
+        return None
+
+
 def options_block(cfg, ticker, spot, demo):
     oc = cfg["options"]
     if not oc.get("enabled", True):
@@ -337,6 +363,7 @@ def main():
         })
     u_cum = (1 + ur.loc[pd.to_datetime(dates)]).cumprod() - 1
 
+    macro_series = collect_macro(cfg["macro"], closes, demo=args.demo)
     uinfo = infos.get(U, {})
     data = {
         "generated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
@@ -349,7 +376,8 @@ def main():
         "cumulative": {"dates": dates, "underlying": [pct(v, 2) for v in u_cum],
                        "etfs": cum_by},
         "outlook": outlook(u, uinfo, used_lev),
-        "macro": macro_block(collect_macro(cfg["macro"], closes, demo=args.demo), u, cfg["macro"]),
+        "macro": macro_block(macro_series, u, cfg["macro"]),
+        "forecast": forecast_block(cfg, U, closes, macro_series, etfs, args.demo),
         "options": options_block(cfg, U, float(u.iloc[-1]), args.demo),
         "news": collect_news(cfg["news_keywords"], demo=args.demo),
         "short": collect_short([U] + [e["ticker"] for e in etfs], infos, demo=args.demo),
