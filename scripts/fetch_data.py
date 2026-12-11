@@ -28,6 +28,7 @@ import pandas as pd
 
 from news import collect_news
 from options_data import build as build_options, demo_chains, fetch_options
+from short_data import collect_short
 from sources import collect_macro
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -351,6 +352,7 @@ def main():
         "macro": macro_block(collect_macro(cfg["macro"], closes, demo=args.demo), u, cfg["macro"]),
         "options": options_block(cfg, U, float(u.iloc[-1]), args.demo),
         "news": collect_news(cfg["news_keywords"], demo=args.demo),
+        "short": collect_short([U] + [e["ticker"] for e in etfs], infos, demo=args.demo),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -62,6 +62,12 @@ GitHub Actions (매일 07:20 KST)
 - Yahoo Finance는 **미국 상장 종목만** 옵션을 제공합니다. 국내 종목이면 이 섹션은 비어 있습니다.
 - 미결제약정은 OCC가 매일 아침 집계하는 전 거래일 기준 값입니다.
 
+## 공매도 (FINRA, 무료·비상업적 이용)
+
+- **일별 공매도 거래 비율:** FINRA Daily Short Sale Volume 파일(`cdn.finra.org/equity/regsho/daily/CNMSshvolYYYYMMDD.txt`)에서 대상 종목만 뽑아 `data/short_volume.csv`에 누적합니다. 장외(TRF/ADF) 보고분 기준이라 거래소 체결분이 빠져 있고, 잔고가 아니라 그날 거래 중 공매도 비중입니다.
+- **공매도 잔고:** FINRA Equity Short Interest API에서 월 2회(15일·월말 결제일) 값을 가져옵니다. 유통주식 대비 비율은 Yahoo의 현재 유통주식 수로 나눈 근사치이고, ETF는 유통주식 정보가 없어 비율이 비어 있을 수 있습니다.
+- 미국 시장에는 '일별 공매도 잔고' 공시가 없습니다.
+
 ## 키워드 뉴스
 
 - 대시보드에서 키워드를 입력하면 `api/news.js`(Vercel 서버리스 함수)가 Google News RSS를 검색합니다. 별도 키나 설정이 필요 없습니다.

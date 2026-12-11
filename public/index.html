@@ -147,6 +147,21 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <details><summary>행사가별 표 보기</summary><div class="scroll"><table id="optTable"></table></div></details>
   </section>
 
+  <section class="card" id="shortCard">
+    <h2>공매도</h2>
+    <div class="sub">출처: FINRA. 일별 비율 = 장외(TRF/ADF) 보고 거래량 중 공매도 비중(거래소 체결분 제외, 잔고 아님). 잔고 = 월 2회(15일·월말 결제일) 공시되는 공매도 포지션.</div>
+    <div class="toolbar" style="margin-top:10px">
+      <label class="sub" for="shortSel">종목</label><select id="shortSel"></select>
+      <div class="linkbar" id="shortLinks" style="margin-top:0"></div>
+    </div>
+    <div class="tiles" id="shortTiles"></div>
+    <div class="grid2">
+      <div><div class="sub" style="margin-top:12px">일별 공매도 거래 비율 (%) · 전 종목</div><div class="chart"><canvas id="svChart"></canvas></div></div>
+      <div><div class="sub" style="margin-top:12px" id="siLabel">공매도 잔고 (백만 주, 월 2회)</div><div class="chart"><canvas id="siChart"></canvas></div></div>
+    </div>
+    <details><summary>공매도 잔고 표 보기</summary><div class="scroll"><table id="siTable"></table></div></details>
+  </section>
+
   <section class="card">
     <h2>옵션 체인 자세히 보기</h2>
     <div class="sub">OptionCharts에서 만기별 옵션 체인, 미결제약정, IV 등을 확인할 수 있습니다 (새 창).</div>
@@ -174,7 +189,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
   </section>
 
   <div class="note-box">
-    데이터: Yahoo Finance(yfinance), FRED, CBOE, Google News. 매 거래일 GitHub Actions로 자동 갱신. 서로 다른 시장에 상장된 상품(예: 해외 상장 ETF)은 종가 시각이 달라 일간 괴리가 크게 나올 수 있습니다.
+    데이터: Yahoo Finance(yfinance), FRED, CBOE, FINRA, Google News. 매 거래일 GitHub Actions로 자동 갱신. 서로 다른 시장에 상장된 상품(예: 해외 상장 ETF)은 종가 시각이 달라 일간 괴리가 크게 나올 수 있습니다.
   </div>
 </main>
 
@@ -366,6 +381,7 @@ async function main() {
 
   renderOptions(D);
   renderOptLinks(D);
+  renderShort(D);
   initNews(D);
 }
 
@@ -464,6 +480,67 @@ function renderOptions(D) {
     document.querySelectorAll('#metricSeg button').forEach(x => x.classList.toggle('on', x === b)); draw();
   });
   draw();
+}
+
+// ================= 공매도 =================
+function renderShort(D) {
+  const S = D.short, card = document.getElementById('shortCard');
+  if (!S || !S.tickers?.length) { card.style.display = 'none'; return; }
+  const T = S.tickers;
+  // 일별 비율: 전 종목 (날짜 합집합)
+  const dates = [...new Set(T.flatMap(t => t.volume.dates))].sort();
+  const sets = T.map((t, i) => { const m = Object.fromEntries(t.volume.dates.map((d, k) => [d, t.volume.ratio[k]]));
+    return { label: t.ticker, data: dates.map(d => m[d] ?? null), borderColor: i === 0 ? SER(0) : SER(i),
+      borderWidth: i === 0 ? 2.5 : 1.5, pointRadius: 0, spanGaps: true }; });
+  const so = baseOpts('%'); so.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)}%`;
+  new Chart(document.getElementById('svChart'), { type: 'line', data: { labels: dates.map(short), datasets: sets }, options: so });
+
+  const sel = document.getElementById('shortSel');
+  T.forEach((t, i) => sel.appendChild(el('option', { value: i }, t.ticker)));
+  let siChart;
+  const M = v => v === null || v === undefined ? null : v / 1e6;
+  function draw() {
+    const t = T[+sel.value], I = t.interest || [], last = I.at(-1);
+    const lk = document.getElementById('shortLinks'); lk.replaceChildren();
+    lk.appendChild(el('a', { href: `https://fintel.io/ss/us/${encodeURIComponent(t.ticker.toLowerCase())}`, target: '_blank', rel: 'noopener noreferrer' }, `${t.ticker} Fintel ↗`));
+    lk.appendChild(el('a', { href: `https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data`, target: '_blank', rel: 'noopener noreferrer' }, 'FINRA 원자료 ↗'));
+    const lastRatio = t.volume.ratio.at(-1), avg20 = (a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null)(t.volume.ratio.slice(-20).filter(v => v !== null));
+    const chg = last && last.prev ? (last.short / last.prev - 1) * 100 : null;
+    const tiles = [
+      ['공매도 잔고', last ? fmt(M(last.short), 1) + 'M주' : '–', last ? `기준일 ${last.date}` : 'FINRA 데이터 없음'],
+      ['직전 공시 대비', chg === null ? '–' : fmt(chg, 1, true) + '%', last && last.prev ? `직전 ${fmt(M(last.prev), 1)}M주` : ''],
+      ['유통주식 대비', last && last.pct_float !== null ? fmt(last.pct_float, 2) + '%' : '–',
+        t.yahoo.short_pct_float ? `Yahoo ${fmt(t.yahoo.short_pct_float, 2)}%` : (t.float_shares ? '' : 'ETF는 유통주식 정보 없음')],
+      ['커버일수', last && last.dtc !== null ? fmt(last.dtc, 2) + '일' : '–', '잔고 ÷ 일평균 거래량'],
+      ['일별 공매도 거래 비율', lastRatio === undefined || lastRatio === null ? '–' : fmt(lastRatio, 1) + '%',
+        avg20 === null ? '' : `20일 평균 ${fmt(avg20, 1)}% · ${t.volume.dates.at(-1) || ''}`],
+    ];
+    const tw = document.getElementById('shortTiles'); tw.replaceChildren();
+    tiles.forEach(([l, v, n]) => { const x = el('div', { class: 'tile' });
+      x.appendChild(el('div', { class: 'lab' }, l)); x.appendChild(el('div', { class: 'val' }, v));
+      x.appendChild(el('div', { class: 'note' }, n)); tw.appendChild(x); });
+
+    document.getElementById('siLabel').textContent = `${t.ticker} 공매도 잔고 (백만 주, 월 2회)`;
+    const o = baseOpts('');
+    o.plugins.legend.display = false;
+    o.plugins.tooltip.callbacks.label = c => { const r = I[c.dataIndex];
+      return [` 잔고 ${fmt(M(r.short), 2)}M주`, r.pct_float !== null && r.pct_float !== undefined ? ` 유통주식 대비 ${fmt(r.pct_float, 2)}%` : '',
+        r.dtc !== null ? ` 커버일수 ${fmt(r.dtc, 2)}일` : ''].filter(Boolean); };
+    siChart?.destroy();
+    siChart = new Chart(document.getElementById('siChart'), { type: 'bar',
+      data: { labels: I.map(r => r.date.slice(2)), datasets: [{ label: '공매도 잔고', data: I.map(r => M(r.short)),
+        backgroundColor: SER(+sel.value), borderRadius: 4, barPercentage: 0.7 }] }, options: o });
+
+    const tb = document.getElementById('siTable'); tb.replaceChildren();
+    const hr = el('tr'); ['결제일', '잔고(주)', '직전(주)', '변화', '유통주식 대비', '일평균 거래량', '커버일수'].forEach(h => hr.appendChild(el('th', {}, h))); tb.appendChild(hr);
+    [...I].reverse().forEach(r => { const tr = el('tr');
+      const c = r.prev ? (r.short / r.prev - 1) * 100 : null;
+      [r.date, fmt(r.short, 0), fmt(r.prev, 0), c === null ? '–' : fmt(c, 1, true) + '%',
+       r.pct_float === null || r.pct_float === undefined ? '–' : fmt(r.pct_float, 2) + '%', fmt(r.adv, 0), fmt(r.dtc, 2)]
+        .forEach((v, k) => tr.appendChild(el('td', k === 3 && c !== null ? { class: cls(c) } : {}, v)));
+      tb.appendChild(tr); });
+  }
+  sel.onchange = draw; draw();
 }
 
 // ================= 옵션 체인 링크 =================
