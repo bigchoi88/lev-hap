@@ -79,6 +79,12 @@ input[type=text] { min-width: 220px; }
 .news a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
 .news a:hover { text-decoration: underline; }
 .news .m { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.newsday { font-size: 13px; font-weight: 700; margin: 16px 0 0; padding-bottom: 4px; border-bottom: 2px solid var(--border); display: flex; justify-content: space-between; }
+.newsday span { font-weight: 400; color: var(--text-secondary); }
+.linkbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.linkbar a { font-size: 13px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); color: var(--text-primary); text-decoration: none; }
+.linkbar a:hover { background: var(--mid); }
+.linkbar a.main { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 12px; }
 </style>
 </head>
@@ -139,6 +145,12 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
       <div><div class="sub" style="margin-top:12px">행사가별 내재변동성 IV (%)</div><div class="chart"><canvas id="ivChart"></canvas></div></div>
     </div>
     <details><summary>행사가별 표 보기</summary><div class="scroll"><table id="optTable"></table></div></details>
+  </section>
+
+  <section class="card">
+    <h2>옵션 체인 자세히 보기</h2>
+    <div class="sub">OptionCharts에서 만기별 옵션 체인, 미결제약정, IV 등을 확인할 수 있습니다 (새 창).</div>
+    <div class="linkbar" id="optLinks"></div>
   </section>
 
   <section class="card">
@@ -353,6 +365,7 @@ async function main() {
   });
 
   renderOptions(D);
+  renderOptLinks(D);
   initNews(D);
 }
 
@@ -453,6 +466,18 @@ function renderOptions(D) {
   draw();
 }
 
+// ================= 옵션 체인 링크 =================
+function renderOptLinks(D) {
+  const box = document.getElementById('optLinks');
+  const tickers = [D.underlying.ticker, ...D.etfs.map(e => e.ticker)];
+  tickers.forEach((t, i) => {
+    const a = el('a', { href: `https://optioncharts.io/options/${encodeURIComponent(t)}/option-chain`,
+      target: '_blank', rel: 'noopener noreferrer', class: i === 0 ? 'main' : '' }, `${t} 옵션 체인 ↗`);
+    box.appendChild(a);
+  });
+  box.appendChild(el('span', { class: 'sub' }, '레버리지 ETF는 상장 옵션이 없으면 페이지가 비어 있을 수 있습니다.'));
+}
+
 // ================= 뉴스 =================
 function initNews(D) {
   const pre = D.news || [];
@@ -460,14 +485,28 @@ function initNews(D) {
   const qIn = document.getElementById('newsQ'), langIn = document.getElementById('newsLang'), daysIn = document.getElementById('newsDays');
   const ago = iso => { if (!iso) return ''; const h = (Date.now() - new Date(iso)) / 36e5;
     return h < 1 ? '방금' : h < 24 ? `${Math.floor(h)}시간 전` : `${Math.floor(h / 24)}일 전`; };
+  const dayKey = iso => iso ? new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) : '';
+  const dayLabel = k => { if (!k) return '날짜 미상';
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    const yest = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    const wd = '일월화수목금토'[new Date(k + 'T00:00:00Z').getUTCDay()];
+    return `${k} (${wd})${k === today ? ' · 오늘' : k === yest ? ' · 어제' : ''}`; };
+  const hhmm = iso => iso ? new Date(iso).toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   function show(items, note) {
     list.replaceChildren();
     status.textContent = note || (items.length ? `${items.length}건` : '검색 결과가 없습니다.');
-    items.forEach(n => { const li = el('li');
-      const safe = /^https?:\/\//.test(n.link) ? n.link : '#';
-      li.appendChild(el('a', { href: safe, target: '_blank', rel: 'noopener noreferrer' }, n.title));
-      li.appendChild(el('div', { class: 'm' }, [n.source, ago(n.published)].filter(Boolean).join(' · ')));
-      list.appendChild(li); });
+    const sorted = [...items].sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+    const groups = new Map();
+    sorted.forEach(n => { const k = dayKey(n.published); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(n); });
+    for (const [k, arr] of groups) {
+      const h = el('li', { class: 'newsday' }); h.appendChild(document.createTextNode(dayLabel(k)));
+      h.appendChild(el('span', {}, `${arr.length}건`)); list.appendChild(h);
+      arr.forEach(n => { const li = el('li');
+        const safe = /^https?:\/\//.test(n.link) ? n.link : '#';
+        li.appendChild(el('a', { href: safe, target: '_blank', rel: 'noopener noreferrer' }, n.title));
+        li.appendChild(el('div', { class: 'm' }, [n.source, hhmm(n.published), ago(n.published)].filter(Boolean).join(' · ')));
+        list.appendChild(li); });
+    }
   }
   async function search(q, lang, days) {
     qIn.value = q; langIn.value = lang;
