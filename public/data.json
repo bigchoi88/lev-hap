@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25 11:47 KST",
+ "generated_at": "2026-12-26 11:31 KST",
  "demo": false,
  "window": 30,
  "underlying": {
   "ticker": "IREN",
-  "name": "IREN",
-  "currency": ""
+  "name": "IREN LIMITED",
+  "currency": "USD"
  },
  "etfs": [
   {
    "ticker": "IRE",
-   "name": "IRE",
+   "name": "Defiance Daily Target 2X Long I",
    "leverage": 2,
    "leverage_source": "추정",
    "beta": 2.013,
@@ -29,7 +29,7 @@
   },
   {
    "ticker": "IRE",
-   "name": "IRE",
+   "name": "Defiance Daily Target 2X Long I",
    "leverage": 2,
    "leverage_source": "추정",
    "beta": 2.013,
@@ -48,7 +48,7 @@
   },
   {
    "ticker": "IREG",
-   "name": "IREG",
+   "name": "Leverage Shares 2X Long IREN Da",
    "leverage": 2,
    "leverage_source": "추정",
    "beta": 1.987,
@@ -67,7 +67,7 @@
   },
   {
    "ticker": "IREX",
-   "name": "IREX",
+   "name": "Tradr 2X Long IREN Daily ETF",
    "leverage": 2,
    "leverage_source": "추정",
    "beta": 1.983,
@@ -1212,12 +1212,12 @@
   "ret_1m_pct": 6.1,
   "ret_3m_pct": -68.9,
   "analyst": {
-   "target_mean": null,
-   "target_high": null,
-   "target_low": null,
-   "n": null,
-   "recommendation": null,
-   "upside_pct": null
+   "target_mean": 48.15,
+   "target_high": 80.0,
+   "target_low": 20.0,
+   "n": 21,
+   "recommendation": "buy",
+   "upside_pct": 250.4
   },
   "signals": [
    {
@@ -1247,6 +1247,10 @@
    {
     "tone": "flat",
     "text": "IREX(2배): 20일 변동성 유지 시 연간 변동성 손실 약(근사) -119.1%"
+   },
+   {
+    "tone": "up",
+    "text": "애널리스트 평균 목표가 48.15 (현재가 대비 +250.4%, 21명, 의견: buy)"
    }
   ],
   "history": {
@@ -2364,12 +2368,12 @@
     86.93,
     86.89,
     85.05,
-    82.7331
+    82.73
    ],
-   "last": 82.7331,
+   "last": 82.73,
    "last_date": "2026-12-24",
-   "chg_1d": -2.3169,
-   "chg_1d_pct": -2.72,
+   "chg_1d": -2.32,
+   "chg_1d_pct": -2.73,
    "corr60": -0.45
   },
   {
@@ -3940,11 +3944,11 @@
     27897.9199,
     27528.2598,
     27865.0391,
-    28003.5117
+    28003.5098
    ],
-   "last": 28003.5117,
+   "last": 28003.5098,
    "last_date": "2026-12-24",
-   "chg_1d": 138.4727,
+   "chg_1d": 138.4707,
    "chg_1d_pct": 0.5,
    "corr60": 0.77
   },
@@ -4334,11 +4338,11 @@
     10125.6201,
     9662.6396,
     9831.2695,
-    9743.2529
+    9743.25
    ],
-   "last": 9743.2529,
+   "last": 9743.25,
    "last_date": "2026-12-24",
-   "chg_1d": -88.0166,
+   "chg_1d": -88.0195,
    "chg_1d_pct": -0.9,
    "corr60": 0.79
   },
@@ -4531,11 +4535,11 @@
     106.16,
     106.11,
     106.37,
-    106.064
+    106.06
    ],
-   "last": 106.064,
+   "last": 106.06,
    "last_date": "2026-12-24",
-   "chg_1d": -0.306,
+   "chg_1d": -0.31,
    "chg_1d_pct": -0.29,
    "corr60": 0.29
   },
@@ -4547,6 +4551,7 @@
    "symbol": "JPY=X",
    "kind": "price",
    "dates": [
+    "2026-08-21",
     "2026-08-24",
     "2026-08-25",
     "2026-08-26",
@@ -4635,10 +4640,10 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
    "values": [
+    158.883,
     158.904,
     159.139,
     159.223,
@@ -4727,13 +4732,12 @@
     161.691,
     161.692,
     161.609,
-    161.809,
-    161.885
+    161.809
    ],
-   "last": 161.885,
-   "last_date": "2026-12-25",
-   "chg_1d": 0.076,
-   "chg_1d_pct": 0.05,
+   "last": 161.809,
+   "last_date": "2026-12-24",
+   "chg_1d": 0.2,
+   "chg_1d_pct": 0.12,
    "corr60": -0.11
   },
   {
@@ -5138,7 +5142,6 @@
    "symbol": "BTC-USD",
    "kind": "price",
    "dates": [
-    "2026-09-26",
     "2026-09-27",
     "2026-09-28",
     "2026-09-29",
@@ -5227,10 +5230,10 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-25"
+    "2026-12-24",
+    "2026-12-26"
    ],
    "values": [
-    84406.4531,
     84458.0859,
     83502.6094,
     83622.4297,
@@ -5319,13 +5322,211 @@
     44984.3203,
     47983.5195,
     46998.7852,
-    49514.9102
+    49187.4961,
+    50022.3711
    ],
-   "last": 49514.9102,
-   "last_date": "2026-12-25",
-   "chg_1d": 2516.125,
-   "chg_1d_pct": 5.35,
-   "corr60": 0.33
+   "last": 50022.3711,
+   "last_date": "2026-12-26",
+   "chg_1d": 834.875,
+   "chg_1d_pct": 1.7,
+   "corr60": 0.35
+  },
+  {
+   "key": "ETH",
+   "name": "이더리움 (USD)",
+   "group": "환율·원자재·코인",
+   "source": "yahoo",
+   "symbol": "ETH-USD",
+   "kind": "price",
+   "dates": [
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-26"
+   ],
+   "values": [
+    2686.9268,
+    2688.6687,
+    2676.7222,
+    2683.6794,
+    2705.5371,
+    2668.1511,
+    2687.2554,
+    2726.509,
+    2711.0315,
+    2697.5164,
+    2573.5273,
+    2471.9126,
+    2485.5386,
+    2504.0278,
+    2534.6992,
+    2444.3574,
+    2496.6255,
+    2418.207,
+    2440.48,
+    2419.7673,
+    2399.7991,
+    2408.7415,
+    2404.8152,
+    2446.7307,
+    2470.7661,
+    2386.1892,
+    2384.0774,
+    2355.9536,
+    2326.9202,
+    2320.2812,
+    2347.73,
+    2357.624,
+    2249.4983,
+    2241.0544,
+    2252.7478,
+    2273.0522,
+    2248.8862,
+    2272.7258,
+    2422.3118,
+    2234.4763,
+    2235.0474,
+    2236.3152,
+    2120.9802,
+    2131.4985,
+    2050.1809,
+    2055.8762,
+    2016.8297,
+    1927.5889,
+    1769.1205,
+    1835.4952,
+    1819.2759,
+    1822.9613,
+    1774.7491,
+    1755.1898,
+    1619.4321,
+    1682.2046,
+    1721.0757,
+    1708.8513,
+    1677.6948,
+    1690.769,
+    1687.7418,
+    1661.0833,
+    1645.991,
+    1654.6525,
+    1663.0746,
+    1661.6531,
+    1645.0164,
+    1610.955,
+    1412.3503,
+    1327.8859,
+    1431.2723,
+    1442.1001,
+    1428.8314,
+    1509.6072,
+    1448.0616,
+    1448.6273,
+    1457.7064,
+    1469.5276,
+    1383.4368,
+    1379.5851,
+    1358.8394,
+    1435.2389,
+    1514.7931,
+    1563.3582,
+    1540.1575,
+    1485.674,
+    1545.0103,
+    1524.1122,
+    1559.9957,
+    1588.77
+   ],
+   "last": 1588.77,
+   "last_date": "2026-12-26",
+   "chg_1d": 28.7743,
+   "chg_1d_pct": 1.84,
+   "corr60": 0.45
   }
  ],
  "forecast": {
@@ -6455,385 +6656,721 @@
    }
   ]
  },
- "options": null,
+ "options": {
+  "ticker": "IREN",
+  "spot": 13.74,
+  "band_pct": 30,
+  "expiries": [
+   {
+    "expiry": "전체",
+    "strikes": [
+     10.0,
+     10.5,
+     11.0,
+     11.5,
+     12.0,
+     12.5,
+     13.0,
+     13.5,
+     14.0,
+     14.5,
+     15.0,
+     15.5,
+     16.0,
+     16.5,
+     17.0,
+     17.5
+    ],
+    "call_oi": [
+     3774.0,
+     0.0,
+     1284.0,
+     154.0,
+     15878.0,
+     672.0,
+     11159.0,
+     1217.0,
+     13512.0,
+     476.0,
+     32986.0,
+     786.0,
+     17311.0,
+     413.0,
+     19710.0,
+     610.0
+    ],
+    "put_oi": [
+     40734.0,
+     318.0,
+     14390.0,
+     793.0,
+     30672.0,
+     2316.0,
+     15950.0,
+     2293.0,
+     7434.0,
+     32.0,
+     28854.0,
+     30.0,
+     8194.0,
+     5.0,
+     14745.0,
+     8.0
+    ],
+    "call_vol": [
+     1105.0,
+     287.0,
+     450.0,
+     141.0,
+     2094.0,
+     1351.0,
+     6335.0,
+     3662.0,
+     12568.0,
+     4821.0,
+     12065.0,
+     2070.0,
+     6687.0,
+     1794.0,
+     3780.0,
+     378.0
+    ],
+    "put_vol": [
+     2924.0,
+     127.0,
+     2460.0,
+     1234.0,
+     5298.0,
+     5130.0,
+     5452.0,
+     2249.0,
+     5624.0,
+     39.0,
+     656.0,
+     54.0,
+     165.0,
+     3.0,
+     95.0,
+     14.0
+    ],
+    "call_iv": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "put_iv": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total_call_oi": 1022753,
+    "total_put_oi": 501298,
+    "total_call_vol": 81128,
+    "total_put_vol": 36614,
+    "pcr_oi": 0.49,
+    "pcr_vol": 0.45,
+    "max_pain": 20.0,
+    "atm_strike": 13.5,
+    "atm_iv": null,
+    "label": "근월 6개 만기 합산"
+   },
+   {
+    "expiry": "2026-12-31",
+    "strikes": [
+     10.0,
+     10.5,
+     11.0,
+     11.5,
+     12.0,
+     12.5,
+     13.0,
+     13.5,
+     14.0,
+     14.5,
+     15.0,
+     15.5,
+     16.0,
+     16.5,
+     17.0,
+     17.5
+    ],
+    "call_oi": [
+     28.0,
+     0.0,
+     195.0,
+     154.0,
+     490.0,
+     672.0,
+     1248.0,
+     1217.0,
+     2535.0,
+     476.0,
+     2894.0,
+     786.0,
+     3393.0,
+     413.0,
+     2237.0,
+     610.0
+    ],
+    "put_oi": [
+     2358.0,
+     318.0,
+     1968.0,
+     793.0,
+     1229.0,
+     2316.0,
+     1928.0,
+     2293.0,
+     2242.0,
+     32.0,
+     2102.0,
+     30.0,
+     871.0,
+     5.0,
+     370.0,
+     8.0
+    ],
+    "call_vol": [
+     458.0,
+     287.0,
+     324.0,
+     141.0,
+     684.0,
+     1351.0,
+     4392.0,
+     3662.0,
+     7300.0,
+     4821.0,
+     5377.0,
+     2070.0,
+     4284.0,
+     1794.0,
+     1580.0,
+     378.0
+    ],
+    "put_vol": [
+     634.0,
+     127.0,
+     1525.0,
+     1234.0,
+     1787.0,
+     5130.0,
+     3473.0,
+     2249.0,
+     1516.0,
+     39.0,
+     318.0,
+     54.0,
+     72.0,
+     3.0,
+     12.0,
+     14.0
+    ],
+    "call_iv": [
+     193.0,
+     123.4,
+     156.3,
+     133.2,
+     96.5,
+     91.0,
+     91.0,
+     91.6,
+     91.2,
+     91.8,
+     93.8,
+     96.1,
+     98.8,
+     101.6,
+     103.1,
+     104.7
+    ],
+    "put_iv": [
+     115.6,
+     112.5,
+     98.4,
+     97.7,
+     92.2,
+     91.0,
+     90.2,
+     89.5,
+     90.6,
+     90.2,
+     93.0,
+     77.7,
+     86.7,
+     114.1,
+     120.3,
+     93.8
+    ],
+    "total_call_oi": 55175,
+    "total_put_oi": 25069,
+    "total_call_vol": 40322,
+    "total_put_vol": 18668,
+    "pcr_oi": 0.45,
+    "pcr_vol": 0.46,
+    "max_pain": 14.0,
+    "atm_strike": 13.5,
+    "atm_iv": 90.5,
+    "label": "2026-12-31"
+   },
+   {
+    "expiry": "2027-01-08",
+    "strikes": [
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0
+    ],
+    "call_oi": [
+     854.0,
+     44.0,
+     249.0,
+     611.0,
+     1203.0,
+     1031.0,
+     1343.0,
+     1649.0
+    ],
+    "put_oi": [
+     655.0,
+     606.0,
+     567.0,
+     1604.0,
+     213.0,
+     297.0,
+     256.0,
+     144.0
+    ],
+    "call_vol": [
+     7.0,
+     37.0,
+     144.0,
+     955.0,
+     1313.0,
+     1195.0,
+     1350.0,
+     801.0
+    ],
+    "put_vol": [
+     233.0,
+     282.0,
+     1124.0,
+     259.0,
+     486.0,
+     116.0,
+     23.0,
+     7.0
+    ],
+    "call_iv": [
+     137.9,
+     145.7,
+     109.0,
+     97.1,
+     97.1,
+     96.9,
+     101.0,
+     104.3
+    ],
+    "put_iv": [
+     109.0,
+     102.3,
+     96.9,
+     95.5,
+     96.1,
+     92.4,
+     87.5,
+     93.0
+    ],
+    "total_call_oi": 18648,
+    "total_put_oi": 8118,
+    "total_call_vol": 6884,
+    "total_put_vol": 2605,
+    "pcr_oi": 0.44,
+    "pcr_vol": 0.38,
+    "max_pain": 13.0,
+    "atm_strike": 14.0,
+    "atm_iv": 96.6,
+    "label": "2027-01-08"
+   },
+   {
+    "expiry": "2027-01-15",
+    "strikes": [
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0
+    ],
+    "call_oi": [
+     2372.0,
+     816.0,
+     7928.0,
+     5768.0,
+     7837.0,
+     22519.0,
+     8834.0,
+     10169.0
+    ],
+    "put_oi": [
+     24625.0,
+     6232.0,
+     21249.0,
+     6929.0,
+     2936.0,
+     19602.0,
+     4919.0,
+     12325.0
+    ],
+    "call_vol": [
+     544.0,
+     28.0,
+     496.0,
+     285.0,
+     3043.0,
+     2571.0,
+     661.0,
+     630.0
+    ],
+    "put_vol": [
+     1633.0,
+     279.0,
+     1329.0,
+     825.0,
+     2247.0,
+     96.0,
+     58.0,
+     64.0
+    ],
+    "call_iv": [
+     121.1,
+     121.9,
+     104.9,
+     107.6,
+     101.7,
+     102.1,
+     102.6,
+     105.1
+    ],
+    "put_iv": [
+     107.0,
+     105.1,
+     102.1,
+     100.4,
+     99.0,
+     98.6,
+     97.9,
+     96.5
+    ],
+    "total_call_oi": 781890,
+    "total_put_oi": 367343,
+    "total_call_vol": 19956,
+    "total_put_vol": 9402,
+    "pcr_oi": 0.47,
+    "pcr_vol": 0.47,
+    "max_pain": 22.0,
+    "atm_strike": 14.0,
+    "atm_iv": 100.3,
+    "label": "2027-01-15"
+   },
+   {
+    "expiry": "2027-01-22",
+    "strikes": [
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0
+    ],
+    "call_oi": [
+     255.0,
+     86.0,
+     226.0,
+     87.0,
+     528.0,
+     728.0,
+     320.0,
+     144.0
+    ],
+    "put_oi": [
+     743.0,
+     446.0,
+     498.0,
+     569.0,
+     190.0,
+     184.0,
+     33.0,
+     68.0
+    ],
+    "call_vol": [
+     45.0,
+     33.0,
+     37.0,
+     115.0,
+     314.0,
+     652.0,
+     111.0,
+     265.0
+    ],
+    "put_vol": [
+     72.0,
+     138.0,
+     77.0,
+     151.0,
+     336.0,
+     6.0,
+     5.0,
+     3.0
+    ],
+    "call_iv": [
+     124.2,
+     110.5,
+     106.3,
+     102.6,
+     99.9,
+     99.6,
+     100.2,
+     100.8
+    ],
+    "put_iv": [
+     107.0,
+     103.1,
+     100.2,
+     97.5,
+     97.0,
+     96.6,
+     96.3,
+     92.2
+    ],
+    "total_call_oi": 4592,
+    "total_put_oi": 4518,
+    "total_call_vol": 2314,
+    "total_put_vol": 924,
+    "pcr_oi": 0.98,
+    "pcr_vol": 0.4,
+    "max_pain": 13.0,
+    "atm_strike": 14.0,
+    "atm_iv": 98.4,
+    "label": "2027-01-22"
+   },
+   {
+    "expiry": "2027-01-29",
+    "strikes": [
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0
+    ],
+    "call_oi": [
+     11.0,
+     20.0,
+     397.0,
+     466.0,
+     330.0,
+     282.0,
+     365.0,
+     109.0
+    ],
+    "put_oi": [
+     752.0,
+     199.0,
+     2171.0,
+     159.0,
+     138.0,
+     152.0,
+     12.0,
+     11.0
+    ],
+    "call_vol": [
+     16.0,
+     10.0,
+     42.0,
+     356.0,
+     243.0,
+     298.0,
+     207.0,
+     211.0
+    ],
+    "put_vol": [
+     263.0,
+     126.0,
+     83.0,
+     200.0,
+     292.0,
+     22.0,
+     2.0,
+     6.0
+    ],
+    "call_iv": [
+     118.9,
+     113.5,
+     104.8,
+     104.6,
+     104.1,
+     101.6,
+     102.2,
+     102.0
+    ],
+    "put_iv": [
+     108.4,
+     104.3,
+     102.3,
+     100.6,
+     99.4,
+     96.9,
+     98.4,
+     95.1
+    ],
+    "total_call_oi": 3907,
+    "total_put_oi": 6085,
+    "total_call_vol": 2258,
+    "total_put_vol": 1416,
+    "pcr_oi": 1.56,
+    "pcr_vol": 0.63,
+    "max_pain": 13.0,
+    "atm_strike": 14.0,
+    "atm_iv": 101.8,
+    "label": "2027-01-29"
+   },
+   {
+    "expiry": "2027-02-19",
+    "strikes": [
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0
+    ],
+    "call_oi": [
+     254.0,
+     123.0,
+     6588.0,
+     2979.0,
+     1079.0,
+     5532.0,
+     3056.0,
+     5402.0
+    ],
+    "put_oi": [
+     11601.0,
+     4939.0,
+     4958.0,
+     4761.0,
+     1715.0,
+     6517.0,
+     2103.0,
+     1827.0
+    ],
+    "call_vol": [
+     35.0,
+     18.0,
+     691.0,
+     232.0,
+     355.0,
+     1972.0,
+     74.0,
+     293.0
+    ],
+    "put_vol": [
+     89.0,
+     110.0,
+     898.0,
+     544.0,
+     747.0,
+     98.0,
+     5.0,
+     3.0
+    ],
+    "call_iv": [
+     123.6,
+     113.1,
+     116.9,
+     113.8,
+     113.4,
+     113.9,
+     115.1,
+     113.4
+    ],
+    "put_iv": [
+     116.3,
+     113.1,
+     111.5,
+     107.1,
+     109.2,
+     107.4,
+     106.7,
+     106.0
+    ],
+    "total_call_oi": 158541,
+    "total_put_oi": 90165,
+    "total_call_vol": 9394,
+    "total_put_vol": 3599,
+    "pcr_oi": 0.57,
+    "pcr_vol": 0.38,
+    "max_pain": 20.0,
+    "atm_strike": 14.0,
+    "atm_iv": 111.3,
+    "label": "2027-02-19"
+   }
+  ]
+ },
  "news": [
   {
    "q": "엔비디아",
    "lang": "ko",
-   "items": [
-    {
-     "title": "돈 퍼줘도 못 사던 GPU, 이젠 1년 외상까지? … 엔비디아가 삼전닉스에 던진 ‘경고’",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0wNkFjMXFhY0djV2JkaHBUQkg4WWVSM0M2NFZlakV5QXVidnRfaXhxX0VKdHpSTm85MjhVTjBxbTlybFRjckRHaFY2ekE3alg3d2lCbg?oc=5",
-     "source": "매일경제",
-     "published": "2026-12-24T20:00:00+00:00"
-    },
-    {
-     "title": "월가 전문가 \"엔비디아 75달러까지 추락 가능…S&P500도 신저점 경고\"",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rLXEtMlhpVG9YZDdqWU1fUTZqUEhrYXFDbGVGekJqU3hlaTRhSUt6TGdVd3RXTkt4UnFpekI2Y2YxbTFQbmhqVXFTWkt2ZmFra21COHJDZWRNYi1ENWZpTFltNzB2OUdTZWpXMTRKUlPSAXRBVV95cUxPaWdnT1A1aDJXWllRbUVnRmNzZWU0TUV3V1Rsc24tWmJqbVRTTE5ydzJwSktvNkF4TERSa2t4d0o1NWRjVXpzTFlXcjZpSTNFbi1lbzBOc3RNbEdiOVNLTFh1WVRyaERIVUZYX29NeG9OWjBlMg?oc=5",
-     "source": "연합인포맥스",
-     "published": "2026-12-23T23:20:50+00:00"
-    },
-    {
-     "title": "'엔비디아 스캔들' 이후...미 의회, AI 반도체 수출 규제 법안 통과",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9RVDhGWmRxYV9nYWxJbVJaTG5WeHpYaVBlbEJtTTFQU1cwZmF2RWloX1pvVW5iMUhzZHZLbmRFYUp0d3JzbUxaOWRyX0RNUUtTN0dNeGRadFktdVg2YUHSAWNBVV95cUxPQ0tnTm5EemRFUjVsMTZpWVNXUk81WXM2R3pNVGtqQkEyQ0J1ZlFaaE5fRm1aMnpQeXczdzlXTktscVVYS1JDQ2xQZzl6RExRSTFGZVBSS1JoTDRJcnh0ZHJoY2c?oc=5",
-     "source": "BBC",
-     "published": "2026-12-22T03:06:18+00:00"
-    },
-    {
-     "title": "알리바바서 엔비디아 최신칩 사용확증 찾은 청년…\"우연히 발견\"",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE55a1pXOFE2MGxqb05QUkkyVW8zLUlNdDc3OTdIYWUtZ2VCcFRGV1B0X1FHVVdYYnhtSFI1d0U3QXpicXZYUk5ZeFYzNDVvcXBLQV93bGtPVWgwSVXSAWBBVV95cUxNNmJGVngyRl9Fc0htTzdLN0YwamtBcVZFTmNmaXJBU0ZYTXdWWnpadUZYWTJBUlNJZzBGZnJ1dmdKSnpVWmpkakVZS1gyM01NYkk4eW1uN3BCQWhxTkZEczM?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-23T22:51:19+00:00"
-    },
-    {
-     "title": "싱가포르, ’엔비디아 칩 밀수 의혹’ 메가스피드 기소",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5DM1gxeVFvVVcxdnFEZXJrN0lnRjZwUFY4RUZjRGJfeVFwczlBTnM3SFF4UXNIZEYyamtzRm9pQzRDemJGamgyRmd3VHU4UWNPZ0xfVm1OZ3RVVm1WZGJzWjAtWm5BTkU?oc=5",
-     "source": "연합뉴스TV",
-     "published": "2026-12-24T07:27:00+00:00"
-    },
-    {
-     "title": "엔비디아 발 묶인 사이…中빅테크, 인텔 AI칩 200만개 구매 약정",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOX3NKeU9DY1lFNnZfQmRPNWNGRldHLUxoUmY3bEZaY1dhRU9KUWRTTnFxUzJfM18tQ0plaGkwZlNjTERPOF92bHBEWmZjVE5uNE1qcS1DNXQteFJBbkFCb3BmOGhkNHBQRkFTU3B3YkZiZ0FRdW1FMEFzU1NDVEIyWQ?oc=5",
-     "source": "이데일리",
-     "published": "2026-12-22T15:10:03+00:00"
-    },
-    {
-     "title": "엔비디아 AI 칩 밀수에 '폐기물 위장'까지...한국 서버 거래 의혹도",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzbXpTWWd3UkhxZURZQzIzaE1kRTkxN3VzRVZOcml2b2hiZ0V6TVV5ZkdLSVVMQlNtOW5fVGxib2JWTDNtZU1qU0JqMUEtSWZBcHFKb1BqNFdrWlhxUVBzZlNIQzFZNjczTlE?oc=5",
-     "source": "AI타임스",
-     "published": "2026-12-23T05:56:56+00:00"
-    },
-    {
-     "title": "S&P, 엔비디아 신용등급 'AA-'로 강등",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE53OFljUzMtTVlhZmt6SV9SbHdLbFNpb3AtQnREaW40SThOLTNpeVdaNFFTcjNTWktTMWhKaF9TVmEzRmFsa1ZTSmtXTWpldw?oc=5",
-     "source": "전자신문",
-     "published": "2026-12-22T22:59:28+00:00"
-    },
-    {
-     "title": "미군 기지 공격한 이란 드론에서 엔비디아 칩···“중국·동남아 거쳐 밀반입”",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kV3BfanhHazdQWnNMMXRRa0pmbWR6dkc1elN3YkN0MVEzRHp6YXNlLXJLdzVzV3ZNWnE5bkhGbUc0bUw4bFhCclNaM3p0RFpmUGN6cGtJWldzQdIBX0FVX3lxTFBfM0VRVUZoY3kwVFlBaE1qOW1XTjJZMEVlenAxRkhweGVvMmp0cXFlRnptTndVcGJqZ2tKSkF6SVY4ei1YUElHSElfb0xVRFV6dHgxUjVDSGdkTnlCVmc4?oc=5",
-     "source": "경향신문",
-     "published": "2026-12-23T07:51:00+00:00"
-    },
-    {
-     "title": "엔비디아 최대 고객 된 ‘이 회사’…내년 AI 칩만 334조원어치 쓸어 담는다",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jU25HQS1CSzFxa3Rma1VPNm5RcmU0akFRSHdLRGZrSWkydklpVzhvZUtuOFFVV3dOUUVhVThGNEVPUTdKODgxVnp1aGxKQ05FbGc?oc=5",
-     "source": "매일경제",
-     "published": "2026-12-24T00:36:51+00:00"
-    },
-    {
-     "title": "엔비디아 올해 93조원 투자…내년에는 줄어드나",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE93emdjX21FOEtxOTFaejVwMjV6eGhJaGV3eWZrbWRGczRrbWJHbHRFZ2Qtb3lmVFBOS0NDaTVzYkZrVUZsNENDVnNQOEFENjBHVzFMZkppYWhuVlnSAWBBVV95cUxOZkhaODVQRzRzSXJKTUxWeEdBb3lHYTQtMnJwdHhQWWpidi03akQ2bFBxUk80VkN4RVRid21ZNk5xUUlybTNyTlBrTHNUTmxkMjFFLVZBQmVZWW9kVGI5ano?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-25T01:55:13+00:00"
-    },
-    {
-     "title": "중국 기업, 규제 대상 엔비디아 칩 6800억 구매 계약...공시에 드러나",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HUXJ4elhWZXhfWFhWclBlaU9MY25tZFowVVRyN0IwNF9NbldGNW55QXN1R0E2YUg3NHd0dW9VYmF6NTZBdVZCOGtWeWZkRGRVeUdXR1ViWHhRNEo5ckZIVVl4bUhIOUdUUnc?oc=5",
-     "source": "AI타임스",
-     "published": "2026-12-24T03:46:59+00:00"
-    },
-    {
-     "title": "S&P, 엔비디아 신용등급 'AA-'로 강등…\"안보위험 식별력 의문\"(종합)",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qT1JkTU1NajBEdnZTSGFRYTB6eExBQ0NDWVEtWURRNFo5Wl9wc1BjTTJoMEFQenFsQlFRWno4MV9fUWpHUG9QLWk1bzdxX1J1Z0NmTEZUOW5mWjjSAWBBVV95cUxQR3BSWGRidG1kR01vRDNZRnF0Q1RsWnd4OXdSSU0tazQxOVVIdk1HdU5adnJsajE3V01RR3J1UlRfbmtUQXBLd3UxR3RxbHlBbG9jVWY0M0NEQm1yODA1dVE?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-22T19:36:21+00:00"
-    },
-    {
-     "title": "엔비디아가 멈춘 중국 AI칩 시장…삼전닉스에 닥친 새로운 리스크",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDTkpQMmlObk1kV3pVTXZyN25TVVhVdnFCbUJfVE0xUUVybXQzTy1tSlhEUUZRQ3BsTDVxR3NmUFRNYU8zUmkzTGhGcS1UQlVNVnc?oc=5",
-     "source": "매일경제",
-     "published": "2026-12-22T20:30:00+00:00"
-    },
-    {
-     "title": "'황 사태' 엔비디아에 주주 반격…\"이사 해임 쉽게\" 압박",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Rd2MxYlhkVTJGVDFmME1VX3pWUGdrMVIwdDRVYmpSUGhnYXdpQUxfY3JVRzhkYjU0ZVRZd2owRlc0bXhRVHZ5ZmlxZHBCYzZhVXF5NC1QeS1hLVXSAWBBVV95cUxOWkZkWkctV25YcXlpdkN6MkJZRlFuU2lBdkN1VXFBM2o0d011aTRVSld4S24yR2NrRzB6ZmFnTDZMVnlvN28wWW9ickhLMGlHZFBpN0pDLTF3c0VsakRUWEs?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-22T01:09:55+00:00"
-    },
-    {
-     "title": "미군 공격한 이란 드론에 엔비디아칩…\"中·동남아서 밀수\"",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5jQTY1NTIxZzV2cjVkdndJMXJsZzVWLWFQdlZNU3U1MG9rcHdpR0htX0hVWmNkdnZ3ODFBN3BCTlh0TnY4UWRYZGV6ZnVDaTNaOXZZa3F6cjRSbEHSAWBBVV95cUxNZktBa1F5bDIxd21sN2tVbk9OVkdFcXhKR1k2ZnEwbXVIU2NEQWlCYUM0V3oyZmdwME04b0JpcUN3bGtVZU5LS2psN0hiV2ROLVpDNGVmUkY4X1pQUi1NZ0w?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-23T00:13:19+00:00"
-    },
-    {
-     "title": "엔비디아 이사회, 의회 서한서 \"젠슨황 복귀 어쩔 수 없었다\"",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5GdlIxb2FsRkZsdDZZckMyTDExNmlqNG9RcUJvYXVsWVA2aHQ4NmE0blVZM1lPam9KOEJZdHlsRkpDRV8yZGUyWWNLamVxZHdRV0h6cXhBdjVsNVHSAWBBVV95cUxNTExOLWU3b3ZLbjA5bHJWSEc5Z2x0Rk92bzlDdmVCeTMxR0JzeXhYWEpvWHFjRkptMWRudnY3TlNzSWFYNDduTWZRYUhCQnVnV2VmNmxKM091OTlPSm8xQVY?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-19T18:28:45+00:00"
-    },
-    {
-     "title": "'빅쇼트' 마이클 버리, 엔비디아 팔고 브로드컴 매수",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14Mm9Xb0FiQ3JucXczWEJab3lFbG1mQUJTdFdIMDBKQ1lnUW5Md1JVbTQ5LUk0ell2YkFWVmJ0LVJMSWtuVnF4Um9nVlNJdnZvUERoRXhrVWw5MkXSAWBBVV95cUxQMWc2Z014MEdkSzNfNzVGd3dkcjJ1dTExbzVYQlJuZlQxSUJsdkx4YXktS3dpa25wcGtlOUY5M211alhIRGtXRldfOEo4ZVc3OXpmS05xeTdiTms1akJjZVE?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-24T05:45:32+00:00"
-    },
-    {
-     "title": "뉴욕증시, 반도체통제법·엔비디아 강등에 하락…나스닥 1.1%↓(종합)",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBoZ2pwVTh5MHVVZGF1dVJpWUtWd09XcFYxV1Z0WkVLN0J6cExqdkJzVW1ra1VQSFV3YTVtdkxuOTVGZjhVc0dFSXAzZlNEUkRqSVp3TDlIWVlUa2vSAWBBVV95cUxQMGdvY09IVkFKdkhMMlZQTlktNFpyVHc3M0ZVbTY2alB6YXpwc1d5aDNIcWFaRkRZQUJNaTRBMFVMa2tCNHBwbHhuRHhONldKUzVzR0x3cXl1TVJweHJKcl8?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-22T22:10:07+00:00"
-    },
-    {
-     "title": "인텔, 엔비디아 부진 속 중국서 AI칩 구매약정 확보",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sRVVBaE1kLWZUdjFQOUlFSGI3NHBLb1BWdFIxZ1pQRlBQU1BDc2UtSzJRQWVpLXNEakt2ZTg3SFVROVBFLTdSQVhuME16REg0aDhJcWhfMGpIRkXSAWBBVV95cUxNVmxncjVOQ2ZPSDZRR0JQeU5Ba09FRzd5NE1IUWRlUVNvX0R1azllb2ZZWFhKM3lmbDRDdDB5STRvLXpma0ZyN3k3SV9WUjhtMzhJcFRINVZPYnFGVXM1cmo?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-23T01:28:08+00:00"
-    }
-   ]
+   "items": []
   },
   {
    "q": "NVIDIA",
    "lang": "en",
-   "items": [
-    {
-     "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE40WlFKVEN5WHdwWTZmNm9aNnlqSF83WVlCUzJ5OWd0SGNvdWlfOUNQMmpqdDF0aVBIb2dkRmVld0xTSXYyVVM0Y3RvczkxUFM1b2tPbjNzbEoxc0c5ZllqenU1TXFLVU1GU0MxeGFuM2PSAXZBVV95cUxOMzlPYmNRSnpWQkJfcm1XYTNKTlE5NE9NTzBRV3JrVnNsamNkV1U1bG0tSWI2Sm05YnRQS1ZoQlpUVTNIS1RpQVN5dS1xc2JqemxjSS01LUQ5eHF0OVY3ZzBoYnhseHVsaU9nbWNTZWxQZUdzLS1R?oc=5",
-     "source": "CNBC",
-     "published": "2026-12-18T13:21:41+00:00"
-    },
-    {
-     "title": "Congress just made it harder to sell Nvidia chips to China. Here's what's in the bill",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPYmJ4VzZpZTlQM1ItN0RjTWZaSW9BMDFVQWlrNVJiRVpVZTg2cVBiTUV1T0RpWWYzN2piLWdncEoxVVVuQ0dsTE5wLXg2TktWZmVZQmhfX0dpVGxwZ1F0WWRIVTVoYVdfcVgwMzUwN3NISXlNSEsxOFotUGxLX24yMU0tQi1LeVpBZmE4UGRaaw?oc=5",
-     "source": "NPR",
-     "published": "2026-12-21T22:29:58+00:00"
-    },
-    {
-     "title": "Nvidia’s Smooth Profit Margins Deserve More Scrutiny",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON1FIeHk2UlRuaUh1QjR5SXFxQnlaNGJGT3lYdDlmVW5wMFVDYmM1YXF5QmlxdWp3bG1qbUVBY000RURCVkI0TDdXems3Q1BPUWZIVHdhNUNFTUVVX0tDeVZNbFYxWFJfYnRlM1pxQUt2dTFKUl9aZmN2M2tmTy1lc0xHdUt2NEtUMW5Ya29JZWI3OEZlajJDSGtwV0U0MUU?oc=5",
-     "source": "WSJ",
-     "published": "2026-12-18T10:30:00+00:00"
-    },
-    {
-     "title": "Nvidia's troubles spur shareholder push for boardroom changes",
-     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPR1h0ZnhZZE9jOEFOZ0duR3FmNWY1UW1wVlB0WGJ1cGw1TVRMSk1JcERrcXNqdjAzTVVLMC1idFhBVWllNml6VmZlZXRyZFRDWlg1T2NCeFVfaXlLdDFwTUV1MHRoSURDRE9wTlVIdTR3V2JTNFIyRW1HU2pPbFVtOXU3VjNvV0xVRUdXeUJFODVZaGROSy1kcWY2a1JoVFFmSjZ0WHZrRUdETDM2clE?oc=5",
-     "source": "Reuters",
-     "published": "2026-12-21T21:37:25+00:00"
-    },
-    {
-     "title": "Nvidia’s Jensen Huang Tells Employees ‘I Let You Down’",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQUZ5LXlNYVk3VlZYcTExbHg1WElPWG4xUmFLcTJMbmlROXhIWnJGWUFQelRqb2wxbkZFVzk2NGU1VlluVC1ZWlJ4Q3lvQ1ctc3dHZ0xHa2V4WVVRWDFNQTZ5M0ZHX2U5MzdCem5ybTdoRVVSdkxBcnpPS1d3NmJmbVN6WDN2WlctRjYwelRB?oc=5",
-     "source": "The New York Times",
-     "published": "2026-12-21T18:32:49+00:00"
-    },
-    {
-     "title": "Nvidia stock sinks 4% as S&P cuts chip giant's credit rating",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXVidVdkY1ZVVE9GWFhOVjRJSEhuSVg5WkdNTG80bnZlX2k5ekdNWmpOanhOQUh0WXo5dFdvcUg0SEt0UzNUMzM3ZHJmR3RDdXNqcTdEeWtZczRxQ3hQNjZPR0drTWxMbXlfcUtibWF6MHh1V2c5WXhTT1Q3RzgwN2t1c3Jla2syRkREdlh5WEpTUTE0NnRyLVp6WkJNdkw5a00zUGZNZUV3TUZJNXJmRm9GT2NRQzhLRzl0X1Nn?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-22T21:07:46+00:00"
-    },
-    {
-     "title": "Better AI Stock: Nvidia vs. Anthropic",
-     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTnhSOE1TWDJ2azR6Nk1jdm9rT1B3d1dPb3ZEczFwaHMwekZuamFnUW1PRnNFdncxWEk5X1JQOG04QXlKMDJ4WHN3UHlvZTZWdnZSUGFCTVpLVDNYZzFQQkpnX0R4NzA3akNYSkIxRlNxcllhajhBbF9pZm1fekJhLW1QOWE?oc=5",
-     "source": "The Motley Fool",
-     "published": "2026-12-23T19:25:02+00:00"
-    },
-    {
-     "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5",
-     "source": "CNBC",
-     "published": "2026-12-23T06:00:01+00:00"
-    },
-    {
-     "title": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
-     "source": "Reuters",
-     "published": "2026-12-22T06:32:00+00:00"
-    },
-    {
-     "title": "EU Officials Set to Review Nvidia’s $13 Billion Hugging Face Deal",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZlpidzhSSm5NX2FEbWJRd3NCNUNPRUFWZG1QWUpqb25Zb1E4RlRIOU1mOW5KZ1BSOHJXeTBFNjlseFZEYUZOYTRnWUgtd2steUE2V3dNb2xTSFdBdXo3ZEJoQkF3UUN1Q3Nhb1dFY2tRRUxzMmdob0tySHJsM2I2N25vcG5yRURsOUpfQWlsVV84dnl1ZC1oclZ0eXdoODNHZmZB?oc=5",
-     "source": "WSJ",
-     "published": "2026-12-21T13:36:00+00:00"
-    },
-    {
-     "title": "The Nvidia scandal is coming for the Trump administration",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdHNtS1F4UXhfUmJmSzlOWHpwVzk5cnJUOGRlVjFxLVl2cjZIeTFHMHRoTjBFM18wUGtGUHRiTkdlYkpNWVNXcWtLcHJHc2RzS2V6SGpnM1dsRDNwM1I2c2piaXc3TmRSRW5mRElSRHlVdnFuaFVlcjl2UXZiNHFJbjI0VUpVbnRaT2Q2ZVBWMVNpX1RtemFodl9iNVJsRC1JRW1rbA?oc=5",
-     "source": "NPR",
-     "published": "2026-12-18T23:07:39+00:00"
-    },
-    {
-     "title": "Nvidia’s Political Problems Complicate a Drive to Make A.I. a Commodity",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMDVtTml3Rm42WVpQMFVGUVpaRmY4R3ZsU19mMzJqU1ZjTGhKN1QwZW5jRDJUTzhiYi1Wa2NWREZkYk5qTm5ERHRYMkVvdl9HZnBKVzM5NWg4SE52WVVhZEtTaFEzZ19EcEYxemNVN3RvYmV1OHZBVTlBWENtMnZsY1NESzFCZkVTSjdXZTkxYTR4b2NOeW5oRFdKREs?oc=5",
-     "source": "The New York Times",
-     "published": "2026-12-21T15:54:44+00:00"
-    },
-    {
-     "title": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ3poQy05NWtvT0lwcUN0YUlNa05kQkFTengzaXN1cDJFNHluZTFCM2Y0dkh2QTkzVUNXcmVhVTBtVV94NFpNSTMwQWdidWgyWXkycjloWGVSUXlVNkhKSXFRbVFZbHlBQjJaRDJMaFl5R0IxdkluYmlnZDc0bjlQLUZXTU5ZWk9neXJfY0xfTUF4MC1PVWNFMDZkN2FtLV84WUdqTDRrZ0FaUXpaYWlzM0F0TEZFODY4QUdTTC1OcEZ2QQ?oc=5",
-     "source": "Yahoo Finance",
-     "published": "2026-12-24T14:10:00+00:00"
-    },
-    {
-     "title": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5",
-     "source": "CNBC",
-     "published": "2026-12-22T17:12:23+00:00"
-    },
-    {
-     "title": "Nvidia to help develop research centre with Israel's Sheba medical center",
-     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWDhmUkdJelc0RGVrQms5NWJyWk8zYU00WURjcHlpNHM5YTk5SU1Wdm5NUnhIeUx1U3ZtQTh0UGdCWWt1RUVOWVNVSnBreUJVME9lX0FoNXdVdDNJLUhMTFloak93OW5iejlKQ2hEcUdHS0gwYWJycUxad1FGWXhSMENhREZpZUFkektxSXIwV1RjeXkyRGs5MEwtN3ZqTl9sREFKRk5QaWttbGswcWhpMVpsak8wdmFneWs3S3MxYUNFdkk2U0kzbVR4N212Y0VVVlpUWjZSTm0?oc=5",
-     "source": "Reuters",
-     "published": "2026-12-20T18:34:09+00:00"
-    },
-    {
-     "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBLT2FwLU1QVVJndlNKZXQ1ODZBSUJCNUY0QkUzdUpGN25Hd3F0SGFuZ2hMenRjNG1XNW1aaW5VcEdqWTluTXFVN2JWZVFXMTlLaHlxczFldjdvcFRsQ2VQUkl6SDAxSV84Q1FxRnZsaXZqZnJSUThhYzE1QzjSAYIBQVVfeXFMT3J2aGtXdzZOdHBEWDVhcXlRVF9qWG04Ui12V0tzYlh5eWdIWEd3MG9hVzd5aVlKNkNmM3Z6c0RLNUlxVHpZSUxBaVpicS1teXJVMU5aNG1lVnp6UlJqSUFCa0pPQ0FSTnM1Qm9oQk1vaFh5RkxpcDRVeUR6QXBSYUdKUQ?oc=5",
-     "source": "CNBC",
-     "published": "2026-12-21T19:15:23+00:00"
-    },
-    {
-     "title": "Nvidia forms interim team to keep firm running in a crisis, CEO Huang says",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPODJvWXBGU2lrdERMakdPdVBmUlpKZ1F6UnRjSmtUNnF2dm1xMS1rdnNwcm5QNVdyQ2Uta0VfN2JYUU5TdFVETGZ2c1lUOWs3dDlRRWxrSGtscGItcURaeFNaVGJTRVpLcms2R20ydFVReFFwOVBzRjlaSEQ2eUlnN3VCYTdSaFFLX1ZSUHp6RlJ6eDFwUjV1TXF2dmVQZVZIVG4yZFY0NDM2NVNxWUQ5VFkwdzZUbVdUYlkyNEZB?oc=5",
-     "source": "Reuters",
-     "published": "2026-12-22T19:35:37+00:00"
-    },
-    {
-     "title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ1NFbDdjbDZTeGduaXAzVjJXYnl2WnloUHFacnpfaGZqMUJJY19mMGhvckZPVHVYcWotX04xeWgyOE5wN3BpYnIzaHp3ZHRqVXRKZjdBeU05eThlN0lScW91MTc4NG1jSzZncUVrSm9QLXRtTTZuODV1aG1nRE9xU1R3eW5STjJzTWM5UGxZNHNhZVVqNnYyNWt4NGxlUnY1RTVqbNIBqgFBVV95cUxQMTkwaEhBNmtOMk9VenV3Ymw0djhnRWdwLWFjdUptT0Z2Y2czLXA4TmlsTVZOV3pqNGtObVRDQUJFOEVJNWpVV3MzOFpENTZNSUUwNXBacVlXdGRSODhvZEtQaS1TVTllMnp1Y1p6TlVhaVFlM3FuT1U2RzdvT1ZrbGpvMVR2X29Rb0loQXdZMVRNQy1Fakowd0FvWFpRblVSSXJWOWNZci1WQQ?oc=5",
-     "source": "CNBC",
-     "published": "2026-12-23T18:50:01+00:00"
-    },
-    {
-     "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9iYURudTNSMllkY1F6OHZrV0hJUEJSV0dBbXBrVVNzNmZmSWRuaWR3aE9JcVRrbVM5THlMMS1hcXFpM1pzLVZCSzRJM21sbXFOTjVGVjhaSXZxYlZQOGlydkdkdlZJZFZYWVZ4N1dobHBQR3lJV3ExSHBfZw?oc=5",
-     "source": "CNBC",
-     "published": "2026-12-18T12:00:01+00:00"
-    },
-    {
-     "title": "Nvidia board consulted US national security officials before Huang's return",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZ2J2X3lSUzFUUGRYT1d5U1ZuTGx1YjJEMWJvV3VqNThaYzloZ0pEbUVUV2dndDdodUVqQnlRZXJhTzB1TWZuTnU0bTg3ZWlKZVBmTzRlUzE5c1l4dXFLWHJ2cmh4ZDdDSktWR0dFMVFCeHpVN3NHMmM4TVluVzA4QnMtSC1MUjJhUVFJdEo3WWM3bnZGY1NGUDNrTUUwWll3WjF5WWJab0w2bWJDX2VRYzVWQXg5VU84VDdqUFJpNA?oc=5",
-     "source": "Reuters",
-     "published": "2026-12-18T23:29:20+00:00"
-    }
-   ]
+   "items": []
   },
   {
    "q": "레버리지 ETF",
    "lang": "ko",
-   "items": [
-    {
-     "title": "이찬진 “단일종목 레버리지 ETF 상장폐지 논의”…거래대금 급감",
-     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9sZnBWeURZWVJIQlZlalJLRWJ0SkhNektjR29fMTFVbkZ6RVRLVENRM0dMbzJzbC16czJHUFgwOUJoVU12Qll6LUtUWGNLS3cweHpTaWFn?oc=5",
-     "source": "중앙일보",
-     "published": "2026-12-21T06:34:30+00:00"
-    },
-    {
-     "title": "이찬진 \"단일종목 레버리지 ETF 일부는 상폐 검토\"",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jTmF4emI1NzRRRTY1N1YwNk9nWTBxT3lGc3ZINkNpTFVoVTlrQjJ5VVJxcVQ5RzM2RXBUWlpIRlpDM2ZvSUUzSDAwdDhpbmU1cThBNHR0RDRLLVhlM0RyUXQ2NHRacVU3WENDUW5zbjY?oc=5",
-     "source": "연합인포맥스",
-     "published": "2026-12-21T06:00:00+00:00"
-    },
-    {
-     "title": "국내 증시 뒤흔들었던 단일종목 레버리지, 7개월만에 존폐기로",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfbUlTUUZMWFBXSnAyMTNNRGJVejBqTHcteElHVE1xOUhxcTBxTGtJOTRwem1weVJSMDVPY3NtdXVBTU5HZFQ2eFJ1enpLbzZLRWdLWl9nSU9nU0nSAWBBVV95cUxQbUkxMExOcGJjT05TM0ZPYTFwMjBPdHNPZ2VLNFJHc2pQYU40eHdHWElyMlROMWxGSkkza01JR1pNR0kzdXJjRGJEYi0yX2loby1UOGxFQ0l0ODRJdW1VRmQ?oc=5",
-     "source": "연합뉴스",
-     "published": "2026-12-22T07:20:28+00:00"
-    },
-    {
-     "title": "이찬진 \"단일종목 레버리지 ETF 도입 후회\"…일부 상폐 논의",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5GbHNlVHlaOWlvN2xZN254M2xMbVFsV3NhUU1qd2hKcURtTFlPbkRJeHZZMkZCR0otNVNxeUxsemxOd01yMUtTRGh4anBPM0ZEeXpjUHZQYmpCRFpGQ3NBag?oc=5",
-     "source": "KBC광주방송",
-     "published": "2026-12-21T08:48:49+00:00"
-    },
-    {
-     "title": "이찬진 \"레버리지 ETF 도입, 지금도 후회\"‥본인 ETF는 \"제로베이스 비슷\"",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1RYXpaeWpzYkcxMm1ySTZldkF5ako1NUpmbTJ6bFBwTDd1SG0yXzhWY2p3ZVFhOGFuMkF6TGtpNzVqalAtRjRVTDVBLV9feVpzRUhCSDc0UThqQ0JpU0hQQXNzeG9KRHA1M2EwdnpvXzNzLWN6blHSAXZBVV95cUxQY0FYTlhEQ0FDSTNEZ2oxVHNEdzFEeHlqaFdJWGRFSTlnOFBVdlBpQ28xMWVlQzdDQW5EdXo3bjdHbnNXQ1p1Ujg0bFR6NkVaVnU3TUxHd3p5dXhieWR0YjF2VUNxdGIyaGRSNG1yQ3FGeXh4WTVn?oc=5",
-     "source": "MBC 뉴스",
-     "published": "2026-12-21T06:45:57+00:00"
-    },
-    {
-     "title": "이찬진 \"소규모 단일종목 레버리지 ETF 상장폐지 논의\"",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBZeU5FMjVNeXlRUGFvOFlVaVh4YlE0SEZmdVQ2ZUN4aXNFdE1fOElOYjN1QWswVXhRalBRSURhWGJJVnZWSUhJREdkQWhvWHNuUlJjVkhPVll5ZG53VmJUcFdmcDZtUXlBUFE?oc=5",
-     "source": "비즈워치",
-     "published": "2026-12-21T06:00:09+00:00"
-    },
-    {
-     "title": "이찬진 “단일종목 레버리지 ETF 도입 지금도 후회”…일부 상품 상폐 검토",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBFNWxaTFZLc1dmMDNIaTY2T284ZTFIZFg1REZBbW9hWlowQ1BWLVFIT3pMamdiWG1rYXBEYjhvXzdLc1c2ZWpTZmhCMW5yX0FUX3FVZEwtcmQxVS0yQllFYmFwWnJvRnhWUTUw?oc=5",
-     "source": "주간조선",
-     "published": "2026-12-21T16:06:15+00:00"
-    },
-    {
-     "title": "단일종목 레버리지 ETF 상폐 방안 논의",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0xdlk1T1FCem5BekYxOHNqS1hRcWFTWVlHYXk2R3BJQmRvZUlSUXpOTFVlY0FmUXI4RnAwRlU0SXVpYjF4NkQ4QVktQUQ0cVlydWZJNTctM0NWUmFwSkZScHcycTYyRElHZ1FBQjlaTdIBc0FVX3lxTE5zelNNTlhnQ3JXNURQLU1uVHpaTGQyMHlRMlJuOUF4U29jaUlXMW5vZ3FhQXVMQWVoNjdhaDV0TGxLbllUYkRFbk1VWE8zay1jdkJ3WHFtOGh2YUROYlhSVXk3T05vbmdMbFB5eTdpOFUxcWs?oc=5",
-     "source": "세이프타임즈",
-     "published": "2026-12-21T11:56:43+00:00"
-    },
-    {
-     "title": "이찬진 “레버리지 ETF 일부 상장폐지 검토”",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aa3BiRkJNUjFFbFJtaVl0MHRVbFNIUUxabkNHcXFTRWNIRC1qczJTQzJBZS1tU1pyMzZPVlU3b19KaTZUTkhWYVpsTjhZTG1PTEpmWDJ5d0FLc1VGRERCNFJOSFI1Z05MSU83cnZHd3VweVh4V3fSAWZBVV95cUxNNTByZExfU04zZXlCQlgycW1zaWRlN1V5OWxNajNhQXQzQzBuakdjTWRmaXZzLWF4NVZQZUktaFlxemJwUE9PQ0R5OXkzenJVVVE2c1E1ZWdsSXZWMTVZNXZiTm5LWkE?oc=5",
-     "source": "동아일보",
-     "published": "2026-12-21T19:30:00+00:00"
-    },
-    {
-     "title": "개미 9조원 몰렸던 '삼전닉스' 단일종목 레버리지 ETF…거래대금 98% 급감",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0wZzFKZmxqNnlZY1dIcjdxN2dJcG5RVHhOeGh5SmZVbUdhSkVISDk0amtyQnJ2ZDlBQVgxYnUwMlljeEY2cXBfc3ZVb3IxZzR6VF9hMWxNUmtDYXRj?oc=5",
-     "source": "뉴스핌",
-     "published": "2026-12-23T02:28:00+00:00"
-    },
-    {
-     "title": "[사사건건] “도입 후회…레버리지 ETF 일부 상폐 논의”",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ER1dxcGpZaGV6X0tiOWlHUjZGNTBwbVEtSEx4UVF5TkM0R19GbXJpZkU0cHFiY2Y3V1ZkbERMUFRhUUpmenBrWlhEUlk1djVFZzBmYVU1NWg3SUk?oc=5",
-     "source": "KBS 뉴스",
-     "published": "2026-12-22T07:37:00+00:00"
-    },
-    {
-     "title": "“드러누워서라도”…레버리지 ETF 어쩌다 상폐 논의까지",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1HLTlZNFBxbzE4OHptQktPLVU2dFFBSGsyeHhPUV9ZdHJXNF9QTFJEa3Rmd1cyajhLVUNHZXg0M3U1Vld2Y3FQZkk5MFFRLTd1VFNxd0pUNElFU2RoUlBUdU5acVVBSVZoX0NZZWdn?oc=5",
-     "source": "더스쿠프",
-     "published": "2026-12-21T16:33:11+00:00"
-    },
-    {
-     "title": "이찬진 금감원장 “소규모 레버리지 ETF 상폐 논의”",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1tZndpNGtyYTAtVHp1TjdEejN5SGY0NXk2bGZYdUZ3ejlsdnpjbzhNcWlkNnZSWWZaX25HRXJqQjdXcmVNWXRlZGphUmVuUEphbFN2UUNXc0NHckdOck5qb2c1QVJfNVVBSkY0MzFWVQ?oc=5",
-     "source": "전남일보|진일보",
-     "published": "2026-12-21T09:14:11+00:00"
-    },
-    {
-     "title": "이찬진 \"단일종목 레버리지 ETF 도입 후회…일부 상폐 논의\"(종합)",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ibEQ1Q2ZmbGFZZ3lNanBBUzNBNWxpbVJ0UERlNnlpX0R6VF9hRVBxS015a1g3UDkyOEhCd3pkaDhWYnF6STZwcTYxOXV3QkpFWmc?oc=5",
-     "source": "매일경제 마켓",
-     "published": "2026-12-21T08:14:13+00:00"
-    },
-    {
-     "title": "이찬진 \"단일종목 레버리지 ETF 도입 후회… 일부 상폐 논의\"",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9KTDZLeVU5cEF1YjE5NGhjWVFfY0tBS0pqM0FhMk1RZGJDZWZSeXZxZm5CcE1oRXByZWMxck5sN01OQ1Bqa0ZyVkhodTZva0Y3RDJkNG9teU9EempBekNaSkE1c2k?oc=5",
-     "source": "매일일보",
-     "published": "2026-12-21T10:00:38+00:00"
-    },
-    {
-     "title": "이찬진, 단일종목 레버리지 ETF 도입에 “지금도 후회”…일부 상폐 논의",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHRXZ2dVhEYkxHYzZGTk1ydW8xaXBXWjA4ZF9JSjhOUm9TSFNRU3JzaUFfMTdub21xUHUtWDV5NzZQZGtSRWM3RTNDTHpYdDNIbnhGZGVZbjIxdUwzYmpsQnh2cXpacTg?oc=5",
-     "source": "강원도민일보",
-     "published": "2026-12-21T08:47:47+00:00"
-    },
-    {
-     "title": "[뉴스픽] 이찬진 \"단일종목 레버리지 ETF, 상장폐지 논의\"",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5jRGdVbi1nY1FFbFozR1F6M0hsWnk1SnpfdmljQk1rYnNlVXhINllzTUUtdUFjM1Y4VEk3TG91ejFJSDJ6TmRTZDYxYmE0UG1hT3ZxeWFYTHh1Uy14ODM0WHROUU95NlRmbGoyeF9wRjdnSXVBb1NEYTBCUdIBe0FVX3lxTE85NVFYSE1UMXFFMlBKeWdxbUxkaFRmNC02eE9BcFlRc2pBZzZSUFBfOFhXLVFFY01RN2NYcUhFaXNmVmhELTYwSVBwSUVsZlR5ekNHZlNXd1lkdUdFeG04SFluRk9mcF9QS0xEdlZxRFliekNxLXBnWjlocw?oc=5",
-     "source": "MBC 뉴스",
-     "published": "2026-12-21T22:11:04+00:00"
-    },
-    {
-     "title": "단일종목 레버리지 ETF 상폐 논의부터 비트코인 급락까지 이시각 주요뉴스",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FTGF6WVJHcVdndzdMT1E5R2c3UTlVVGJERmU4eE4xVzFfTkZzMVJFZTZzbXNzN3VWeWtXVkZkc0dDamdIVHlzMW1CRGVwZ3dKV0tvMWFsc0I1RWd6TlZLYlVfMVRRTkNQLTdveUdpSDjSAXRBVV95cUxQcGdzZFdPV1d6QWtXNFgxRGdXS0hxX0xRRklNYVhTMkxvSmQ2bWdTQWZvcHVYckJfeDBOaThiMkdUZkozUVZvZGVYRUw2TkcxZWh2RW9qUHcxcnQ0b2Fjd090dE9ROUxsN053cFp3eDJDZF9MNA?oc=5",
-     "source": "연합인포맥스",
-     "published": "2026-12-21T06:44:06+00:00"
-    },
-    {
-     "title": "꼴찌에서 1위로...미 반도체 레버리지 ETF 33% 반등 [주간 ETF]",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9odVJzejVYeXRIWlE2clJZYXhiSmhfV3l2bmtuLWwyR3JwcTd3dVRPU0llbkFKenM2WXJTV0J3TjllVEY1MVdXUjdiQm1DSUhLcG8xbHpKYkNST3I0d0ZmY0RWU3Q?oc=5",
-     "source": "매일일보",
-     "published": "2026-12-20T23:31:11+00:00"
-    },
-    {
-     "title": "금감원장의 후회 “단일종목 레버리지 ETF 상폐 논의”",
-     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBMTC1hZlY4QWh4Y1NfeEIwc3hETVdOODRZQUtWdXkwRXByeVNWQmw3YjkzZW1MaUIzZ3dmclpEU3ZvdnJrb2ZuSUNLTFVFYXFuSENMWHBB?oc=5",
-     "source": "중앙일보",
-     "published": "2026-12-21T15:12:27+00:00"
-    }
-   ]
+   "items": []
   }
  ],
  "short": {
@@ -6842,7 +7379,6 @@
     "ticker": "IREN",
     "volume": {
      "dates": [
-      "2026-10-02",
       "2026-10-05",
       "2026-10-06",
       "2026-10-07",
@@ -6903,7 +7439,6 @@
       "2026-12-24"
      ],
      "ratio": [
-      24.71,
       38.33,
       38.73,
       46.14,
@@ -6964,7 +7499,6 @@
       29.82
      ],
      "short": [
-      4763614,
       5736214,
       5959332,
       9729411,
@@ -7025,7 +7559,6 @@
       8454334
      ],
      "total": [
-      19275534,
       14964275,
       15387166,
       21084452,
@@ -7087,17 +7620,16 @@
      ]
     },
     "interest": [],
-    "float_shares": null,
+    "float_shares": 408125711,
     "yahoo": {
-     "short_pct_float": null,
-     "short_ratio": null
+     "short_pct_float": 31.68,
+     "short_ratio": 1.49
     }
    },
    {
     "ticker": "IRE",
     "volume": {
      "dates": [
-      "2026-10-02",
       "2026-10-05",
       "2026-10-06",
       "2026-10-07",
@@ -7158,7 +7690,6 @@
       "2026-12-24"
      ],
      "ratio": [
-      34.58,
       64.27,
       52.38,
       70.3,
@@ -7219,7 +7750,6 @@
       26.04
      ],
      "short": [
-      1432316,
       2155853,
       2128997,
       3871541,
@@ -7280,7 +7810,6 @@
       75246
      ],
      "total": [
-      4142018,
       3354346,
       4064783,
       5506941,
@@ -7352,7 +7881,6 @@
     "ticker": "IRE",
     "volume": {
      "dates": [
-      "2026-10-02",
       "2026-10-05",
       "2026-10-06",
       "2026-10-07",
@@ -7413,7 +7941,6 @@
       "2026-12-24"
      ],
      "ratio": [
-      34.58,
       64.27,
       52.38,
       70.3,
@@ -7474,7 +8001,6 @@
       26.04
      ],
      "short": [
-      1432316,
       2155853,
       2128997,
       3871541,
@@ -7535,7 +8061,6 @@
       75246
      ],
      "total": [
-      4142018,
       3354346,
       4064783,
       5506941,
@@ -7607,7 +8132,6 @@
     "ticker": "IREG",
     "volume": {
      "dates": [
-      "2026-10-02",
       "2026-10-05",
       "2026-10-06",
       "2026-10-07",
@@ -7668,7 +8192,6 @@
       "2026-12-24"
      ],
      "ratio": [
-      43.21,
       60.14,
       55.47,
       74.16,
@@ -7729,7 +8252,6 @@
       58.22
      ],
      "short": [
-      299726,
       330928,
       313434,
       454801,
@@ -7790,7 +8312,6 @@
       92825
      ],
      "total": [
-      693728,
       550262,
       565089,
       613311,
@@ -7862,7 +8383,6 @@
     "ticker": "IREX",
     "volume": {
      "dates": [
-      "2026-10-02",
       "2026-10-05",
       "2026-10-06",
       "2026-10-07",
@@ -7923,7 +8443,6 @@
       "2026-12-24"
      ],
      "ratio": [
-      40.87,
       68.59,
       44.22,
       71.61,
@@ -7984,7 +8503,6 @@
       44.71
      ],
      "short": [
-      485815,
       616875,
       291810,
       624726,
@@ -8045,7 +8563,6 @@
       164748
      ],
      "total": [
-      1188566,
       899326,
       659841,
       872437,
